@@ -1,5 +1,5 @@
 // Offline support: keep the app shell cached; refresh it in the background when online.
-const CACHE = 'english-hub-6b15bb0ae3';
+const CACHE = 'english-hub-cdd553ca38';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
