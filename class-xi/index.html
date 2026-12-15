@@ -190,7 +190,7 @@
         <!-- Passage 3: Note-Making & Summarisation Studio (8M) -->
         <div id="reading-notes" class="reading-sub hidden mt-5 space-y-5">
           <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-950">
-            <strong>CBSE Marking Scheme (8 Marks):</strong> Title (1M) + Numbering &amp; Indentation (1M) + Key/Glossary of Abbreviations (1M) + Notes Content (2M) = <strong>5 Marks</strong> | Summary (~50 words: Content 2M + Expression 1M) = <strong>3 Marks</strong>.
+            <strong>CBSE Marking Scheme (8 Marks):</strong> Title (1M) + Numbering &amp; Indentation (1M) + Key to Abbreviations (1M) + Notes Content (2M) = <strong>5 Marks</strong> | Summary (~50 words: Content 2M + Expression 1M) = <strong>3 Marks</strong>.
           </div>
 
           <!-- Unseen Passage for Student Note-Making Practice -->
@@ -215,12 +215,12 @@
             <h3 class="font-bold text-base text-slate-900">Your Note-Making &amp; Summarisation Workspace</h3>
 
             <div>
-              <label for="nm-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">1. Suitable Title (1 Mark — 2–6 words)</label>
+              <label for="nm-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">1. Suitable Title (1 Mark)</label>
               <input id="nm-title" type="text" placeholder="e.g., Vital Role of Urban Green Spaces" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
             </div>
 
             <div>
-              <label for="nm-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">2. Structured Notes with Decimal Numbering &amp; Abbreviations (3 Marks)</label>
+              <label for="nm-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">2. Notes with Numbered Headings, Sub-points &amp; Abbreviations (Numbering 1M + Content 2M)</label>
               <textarea id="nm-notes" rows="6" placeholder="1. Ecological Benefits&#10;   1.1 Filter pollutants &amp; absorb CO2&#10;   1.2 Lower summer temp. by 4°C (reduce urban heat island)&#10;2. Psychological &amp; Social Impact&#10;   ..." class="w-full p-3.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
             </div>
 
@@ -3915,6 +3915,22 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
       }
     }
 
+    // Passage value points, grouped by paragraph. Each accepts the many ways students paraphrase it.
+    const NM_POINTS = [
+      { section: 'Ecological benefits', points: [
+        { label: 'Filter pollutants & absorb CO2', re: /(pollut|dust|particulate|co2|co₂|carbon|clean(s|er|ing)? (the )?air|purif|fresh air|\blungs?\b|oxygen)/i },
+        { label: 'Cool cities by up to 4°C (heat island)', re: /(\btemp|\bcool|heat|4\s*°|\b4\s*deg|four deg)/i } ] },
+      { section: 'Psychological & social benefits', points: [
+        { label: '20-minute walk lowers stress & anxiety', re: /(cortisol|stress|anxi|tension|\bcalm|relax|mental)/i },
+        { label: 'Sharpens memory', re: /(memor|concentrat|\bbrain|cognit|\bfocus)/i },
+        { label: 'Social interaction & fitness for all ages', re: /(civic|social|communit|commty|interact|together|fitness|exercise|senior|elder|child|kids|\bplay|inclusive|bond)/i } ] },
+      { section: 'Conservation measures', points: [
+        { label: 'Threat from concrete construction & encroachment', re: /(encroach|concrete|construct|biodivers|unplanned|builders|urbani[sz])/i },
+        { label: 'Mandate minimum green-cover ratios', re: /(green[- ]?(cover|area|belt)|ratio|mandat|\bnorms?\b|\blaws?\b|regulat|\bmin(imum|\.)?\b)/i },
+        { label: 'Plant native drought-resistant saplings', re: /(native|sapling|drought|plant(ing)? (more )?(native )?trees|tree[- ]plant|afforest)/i },
+        { label: 'Involve RWAs, residents & school eco-clubs', re: /(\brwas?\b|resident|welfare|eco[- ]?club|\bschs?\b|\bschl|school|student|citizen|adopt)/i } ] }
+    ];
+
     function evaluateNoteMaking() {
       const title = document.getElementById('nm-title').value.trim();
       const notes = document.getElementById('nm-notes').value.trim();
@@ -3924,68 +3940,93 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
       fb.classList.remove('hidden');
 
       const errors = [];
-      let estScore = 0;
+      const parts = [];   // [label, marks, max]
 
-      // 1. Title check (1M)
+      // 1. Title (1M): short, relevant, not a sentence.
       const titleWords = countWords(title);
-      if (titleWords >= 2 && titleWords <= 6) {
-        estScore += 1;
-      } else {
-        errors.push(`<strong>Title Format Error (1M):</strong> ${titleWords === 0 ? 'Title is missing.' : `Your title has ${titleWords} words; keep it concise (2–6 words) without full sentences.`}`);
-      }
+      const titleRelevant = /(green|park|tree|urban|city|cities|nature|garden|lung|ecolog|environment)/i.test(title);
+      let tMark = 0;
+      if (titleWords === 0) errors.push(`<strong>Title (1M):</strong> Title is missing.`);
+      else if (!titleRelevant) { tMark = 0.5; errors.push(`<strong>Title (1M):</strong> Make the title name the passage's subject (urban green spaces, parks, trees).`); }
+      else if (titleWords > 10) { tMark = 0.5; errors.push(`<strong>Title (1M):</strong> Your title has ${titleWords} words; a heading-style title is usually under 10 words.`); }
+      else tMark = 1;
+      parts.push(['Title', tMark, 1]);
 
-      // 2. Numbering & Indentation check (3M)
-      const hasDecimal = /\b1\.1\b/.test(notes) && /\b2\.1\b/.test(notes);
-      const noteLines = notes.split('\n').filter(l => l.trim().length > 0);
-      if (hasDecimal && noteLines.length >= 6) {
-        estScore += 3;
-      } else if (noteLines.length >= 3) {
-        estScore += 1.5;
-        errors.push(`<strong>Numbering/Depth Error (3M):</strong> Use standard CBSE decimal indentation (1., 1.1, 1.2, 2., 2.1...) across at least 3 main headings.`);
-      } else {
-        errors.push(`<strong>Incomplete Notes Error (3M):</strong> Draft structured bullet points with decimal sub-headings covering all 3 paragraphs.`);
-      }
+      // 2. Numbering & indentation (1M): any consistent system (1./1.1, I./a., 1./(a), A./i.) with headings and sub-points.
+      const lines = notes.split('\n').filter(l => l.trim());
+      const marker = /^\s*(\d+\.\d+(\.\d+)*\.?|\d+[.)]|\(?[a-z][.)]|\(?[ivx]+[.)]|[A-Z][.)]|[IVX]+[.)]|[-•*–])\s*/;
+      const numbered = lines.filter(l => marker.test(l));
+      const subLines = lines.filter(l => /^\s*\d+\.\d+/.test(l) || /^\s{2,}|\t/.test(l) || /^\s*\(?([a-z]|[ivx]+)[.)]/.test(l) && !/^\s*[IVX]+[.)]/.test(l));
+      const headLines = numbered.filter(l => !subLines.includes(l));
+      let nMark = 0;
+      if (numbered.length >= 5 && headLines.length >= 2 && subLines.length >= 3) nMark = 1;
+      else if (numbered.length >= 3) { nMark = 0.5; errors.push(`<strong>Numbering &amp; Indentation (1M):</strong> Show two levels: at least 2–3 numbered headings, each with indented sub-points (any consistent system, e.g. 1. / 1.1, I. / a., or 1. / (a)).`); }
+      else errors.push(`<strong>Numbering &amp; Indentation (1M):</strong> Organise your notes under numbered headings with indented sub-points.`);
+      parts.push(['Numbering & indentation', nMark, 1]);
 
-      // 3. Key to Abbreviations check (1M)
-      const abbrPairs = key.split(/[,|\n;]+/).filter(x => /=|:|→|\s[–-]\s/.test(x)).length;
-      if (abbrPairs >= 4) {
-        estScore += 1;
-      } else {
-        errors.push(`<strong>Abbreviations Key Error (1M):</strong> Found ${abbrPairs} abbreviation(s); CBSE requires at least 4 clear mappings (e.g., <em>temp. = temperature</em> or <em>temp.: temperature</em>) used inside your notes.`);
-      }
+      // 3. Key (1M): at least 4 abbreviations with any clear separator. A key written at the end of the notes also counts.
+      const notesKey = (notes.match(/\bkey\b[^\n]*:?[\s\S]*$/i) || [''])[0];
+      const keyText = key + '\n' + notesKey;
+      const pairs = keyText.split(/[,|\n;]+/).map(x => x.trim()).filter(x =>
+        /\S\s*(=|:|→|->|stands for|means)\s*\S/i.test(x) || /\S\s+[–—-]\s+\S/.test(x) || /^[\w.&']+\s*[–—-]\s*[a-z]{3,}/i.test(x) || /^[\w.&']+\s*\([a-z][a-z ]+\)/i.test(x));
+      const abbrs = pairs.map(x => x.split(/\s*(?:=|:|→|->|stands for|means|[–—-]|\()\s*/i)[0].trim()).filter(Boolean);
+      const inNotes = a => a.replace(/\.$/, '').length >= 2 && notes.toLowerCase().includes(a.toLowerCase().replace(/\.$/, ''));
+      const used = abbrs.filter(inNotes).length;
+      let kMark = used >= 4 ? 1 : pairs.length >= 2 ? 0.5 : 0;
+      if (pairs.length < 4) errors.push(`<strong>Key to Abbreviations (1M):</strong> Found ${pairs.length}; list at least 4 abbreviations you used, e.g. <em>temp. = temperature</em>, <em>min. – minimum</em>.`);
+      const unused = abbrs.filter(a => !inNotes(a));
+      if (pairs.length >= 2 && unused.length > 0) errors.push(`<strong>${pairs.length >= 4 && used < 4 ? 'Key to Abbreviations (1M)' : 'Tip'}:</strong> The key should only list abbreviations used in your notes. Not found in the notes: <em>${unused.map(escapeHtml).join(', ')}</em>.`);
+      parts.push(['Key to abbreviations', kMark, 1]);
 
-      // 4. Summary check (3M)
+      // 4. Notes content (2M): how many of the passage's 9 value points the notes capture.
+      const allPts = NM_POINTS.flatMap(s => s.points);
+      const notesHits = allPts.filter(p => p.re.test(notes));
+      const nc = notesHits.length;
+      const ncMark = nc >= 7 ? 2 : nc >= 5 ? 1.5 : nc >= 3 ? 1 : nc >= 1 ? 0.5 : 0;
+      if (nc < 7) errors.push(`<strong>Notes Content (2M):</strong> Your notes capture ${nc} of the passage's 9 key points; see the points marked "not yet in notes" below.`);
+      parts.push(['Notes content', ncMark, 2]);
+
+      // 5. Summary content (2M): does it cover all three paragraphs?
+      const sumSections = NM_POINTS.filter(s => s.points.some(p => p.re.test(summary)));
+      const sc = summary ? sumSections.length : 0;
+      const scMark = sc === 3 ? 2 : sc === 2 ? 1 : sc === 1 ? 0.5 : 0;
+      if (!summary) errors.push(`<strong>Summary (3M):</strong> Write a ~50-word paragraph summarising all three paragraphs.`);
+      else if (sc < 3) errors.push(`<strong>Summary Content (2M):</strong> Cover all three parts of the passage. Not yet covered: <em>${NM_POINTS.filter(s => !sumSections.includes(s)).map(s => s.section).join(', ')}</em>.`);
+      parts.push(['Summary content', scMark, 2]);
+
+      // 6. Summary expression (1M): about 50 words, full sentences, no note-style abbreviations or bullets.
       const sumWords = countWords(summary);
-      if (sumWords >= 40 && sumWords <= 60) {
-        estScore += 3;
-      } else if (sumWords > 0) {
-        estScore += 1.5;
-        errors.push(`<strong>Summary Word-Limit Error (${sumWords} words • 3M):</strong> Target ~50 words (40–60 acceptable) in a single cohesive paragraph without abbreviations.`);
-      } else {
-        errors.push(`<strong>Missing Summary Error (3M):</strong> Write a ~50-word paragraph summarizing all three sections.`);
+      const shortForms = [...(summary.match(/\b[a-z]{2,5}\.(?=\s+[a-z0-9])/g) || []), ...(summary.match(/(&|\b(govt|ppl|esp|approx|min|temp|sch|w\/|b\/w)\b\.?|\b\d+-min\b)/gi) || [])];
+      const bulletLines = summary.split('\n').filter(l => /^\s*([-•*]|\d+[.)])\s/.test(l)).length;
+      let eMark = 0;
+      if (summary) {
+        eMark = 1;
+        if (sumWords < 35 || sumWords > 65) { eMark -= 0.5; errors.push(`<strong>Summary Length (${sumWords} words):</strong> Aim for about 50 words (roughly 40–60).`); }
+        if (shortForms.length > 0 || bulletLines > 0) { eMark -= 0.5; errors.push(`<strong>Summary Expression:</strong> Write the summary in full sentences without abbreviations, symbols or bullets${shortForms.length ? ` (found: <em>${[...new Set(shortForms)].map(escapeHtml).join(' ')}</em>)` : ''}.`); }
       }
+      parts.push(['Summary expression', Math.max(0, eMark), 1]);
 
-      const valuePoints = [
-        "Ecological lungs: filter pollutants, absorb CO2 & cool cities by 4°C",
-        "Mental & social health: 20-min walk lowers cortisol, boosts memory & civic bonding",
-        "Conservation: mandate green-cover ratios, native saplings & school eco-club adoption"
-      ];
+      const estScore = parts.reduce((s, p) => s + p[1], 0);
+      const hasPoints = notes || summary;
 
       fb.innerHTML = `
         <div class="font-extrabold text-indigo-950 flex items-center justify-between">
           <span>CBSE Note-Making &amp; Summary Diagnostic Report</span>
           <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white">Estimated: ${estScore} / 8 Marks</span>
         </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${parts.map(([lbl, m, max]) => `<span class="px-2 py-0.5 rounded bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-950">${lbl}: ${m}/${max}</span>`).join('')}
+        </div>
         ${errors.length > 0 ? `
           <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 space-y-1">
-            <div class="font-bold">🔍 Errors &amp; Improvements Needed (${errors.length}):</div>
+            <div class="font-bold">🔍 Improvements Suggested (${errors.length}):</div>
             <ul class="list-disc pl-4 space-y-0.5">${errors.map(e => `<li>${e}</li>`).join('')}</ul>
           </div>
-        ` : `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">✅ Zero structural errors! Title, decimal numbering, 4+ abbreviations, and ~50-word summary meet CBSE standards.</div>`}
+        ` : `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">✅ Title, numbering, key, content and summary all meet CBSE standards.</div>`}
         <div class="pt-1">
-          <div class="font-bold text-slate-700 mb-1">Prescribed Passage Value Points:</div>
+          <div class="font-bold text-slate-700 mb-1">Passage Value Points in Your Notes (${nc}/9) — any wording that makes the point counts:</div>
           <div class="flex flex-wrap gap-1.5">
-            ${valuePoints.map(vp => `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-medium">📌 ${vp}</span>`).join('')}
+            ${allPts.map(p => { const hit = notesHits.includes(p); return `<span class="px-2 py-0.5 rounded text-[11px] font-semibold ${hit ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-50 text-amber-800 border border-amber-200'}">${hit ? '✅' : '➕ Not yet in notes:'} ${p.label}</span>`; }).join('')}
           </div>
         </div>
       `;
