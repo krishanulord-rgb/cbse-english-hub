@@ -3033,40 +3033,40 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
         {
           label: "Type 1: Vehicle For Sale (3M)",
           prompt: "You are Aarav/Ananya of 14, Ashok Nagar, Ranchi. You wish to sell your 2-year-old Honda Activa scooter in excellent condition as you are shifting abroad. Draft a classified advertisement in not more than 50 words.",
-          requiredHeading: /^(FOR SALE|VEHICLE FOR SALE)/im,
-          headingHint: "Start with capitalized heading: FOR SALE or VEHICLE FOR SALE",
+          requiredHeading: /(SALE|SELL)/i,
+          headingHint: "e.g. FOR SALE or VEHICLE FOR SALE",
           keywords: ["activa", "year", "model", "condition", "price", "contact", "ranchi"],
           valuePoints: ["Capitalized heading (FOR SALE) inside a box", "Model year & vehicle name (Honda Activa)", "Mileage/condition & expected price", "Owner contact details"]
         },
         {
           label: "Type 2: Situation Vacant (3M)",
           prompt: "You are the Principal of St. Xavier's Academy, Ranchi. Draft a classified advertisement for the 'Situation Vacant' column inviting applications for a full-time PGT Physics teacher (max 50 words).",
-          requiredHeading: /^(SITUATION VACANT)/im,
-          headingHint: "Start with capitalized heading: SITUATION VACANT",
+          requiredHeading: /(SITUATION VACANT|WANTED|VACANC|REQUIRED|HIRING)/i,
+          headingHint: "e.g. SITUATION VACANT or WANTED",
           keywords: ["wanted", "pgt", "physics", "m.sc", "b.ed", "experience", "salary", "email", "contact"],
           valuePoints: ["Heading: SITUATION VACANT", "Post & subject (PGT Physics)", "Qualifications (M.Sc., B.Ed.) & experience", "Pay scale & application email/contact"]
         },
         {
           label: "Type 3: To-Let / Accommodation (3M)",
           prompt: "You own a newly built 2BHK flat near Lalpur Chowk, Ranchi, and wish to let it out to a small family or working professionals. Draft a 'To-Let' advertisement in not more than 50 words.",
-          requiredHeading: /^(TO-LET|TO LET|ACCOMMODATION)/im,
-          headingHint: "Start with capitalized heading: TO-LET",
+          requiredHeading: /(TO[- ]?LET|FOR RENT|ACCOMMODATION|AVAILABLE)/i,
+          headingHint: "e.g. TO-LET or ACCOMMODATION AVAILABLE",
           keywords: ["available", "2bhk", "rent", "lalpur", "parking", "water", "power", "contact"],
           valuePoints: ["Heading: TO-LET", "Size & location (2BHK, Lalpur)", "Amenities (parking, 24x7 water/power)", "Expected monthly rent & contact"]
         },
         {
           label: "Type 4: Lost & Found (3M)",
           prompt: "You lost a black leather folder containing your Class X & XI mark sheets and Aadhaar card while travelling by auto-rickshaw from Doranda to Main Road, Ranchi. Draft a 'Lost & Found' ad (max 50 words).",
-          requiredHeading: /^(LOST|LOST & FOUND|LOST AND FOUND)/im,
-          headingHint: "Start with capitalized heading: LOST & FOUND",
+          requiredHeading: /(LOST|FOUND|MISSING)/i,
+          headingHint: "e.g. LOST or LOST & FOUND",
           keywords: ["lost", "folder", "mark", "certificates", "doranda", "reward", "contact"],
           valuePoints: ["Heading: LOST & FOUND", "Description of folder & documents", "Route/date where lost", "Finder reward & phone number"]
         },
         {
           label: "Type 5: Educational / Hobby Classes (3M)",
           prompt: "You are an experienced spoken-English and public-speaking trainer starting weekend workshops for Class XI–XII students in Ranchi. Draft a classified advertisement in not more than 50 words.",
-          requiredHeading: /^(EDUCATIONAL|COACHING|CLASSES)/im,
-          headingHint: "Start with capitalized heading: EDUCATIONAL",
+          requiredHeading: /(EDUCATION|COACHING|CLASSES|TUITION|WORKSHOP|COURSE|TRAINING)/i,
+          headingHint: "e.g. EDUCATIONAL or SPOKEN ENGLISH CLASSES",
           keywords: ["spoken", "english", "weekend", "batch", "students", "fee", "contact"],
           valuePoints: ["Heading: EDUCATIONAL", "Course focus (Spoken English & Debate)", "Target batch (Class XI–XII) & timings", "Venue, fee & contact details"]
         }
@@ -3075,35 +3075,35 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
         {
           label: "Type 1: Cyber Safety Awareness (3M)",
           prompt: "Design a poster on behalf of the Cyber Safety Cell, Jharkhand Police, creating awareness among teenagers against online phishing, OTP fraud, and cyberbullying (50 words).",
-          requiredAuthority: /(jharkhand police|cyber (safety|crime) cell)/i,
+          requiredAuthority: /(jharkhand police|cyber (safety |crime )?cell|cyber police)/i,
           keywords: ["otp", "phishing", "password", "never", "report", "cyber", "1930"],
           valuePoints: ["Catchy title & anti-cybercrime slogan", "Actionable Do's & Don'ts (Never share OTP/passwords)", "Helpline 1930 / visual callouts", "Issuing Authority: Cyber Safety Cell, Jharkhand Police"]
         },
         {
           label: "Type 2: Blood Donation Camp (3M)",
           prompt: "Design a poster on behalf of the Red Cross Society & Interact Club of your school inviting parents and senior citizens to a Voluntary Blood Donation Camp (50 words).",
-          requiredAuthority: /(red cross|interact club)/i,
+          requiredAuthority: /(red cross|interact)/i,
           keywords: ["blood", "donate", "life", "camp", "date", "venue", "time"],
           valuePoints: ["Catchy slogan ('Donate Blood, Save a Life')", "Date, time & school auditorium venue", "Eligibility/reassurance ('Safe, painless, 15 mins')", "Issuing Authority: Red Cross / Interact Club"]
         },
         {
           label: "Type 3: Road Safety & Helmet Drive (3M)",
           prompt: "Design a poster for the Traffic Police Department urging young two-wheeler riders to wear ISI-marked helmets and avoid overspeeding or mobile use while driving (50 words).",
-          requiredAuthority: /(traffic police|traffic department)/i,
+          requiredAuthority: /(traffic (police|department|cell)|transport department)/i,
           keywords: ["helmet", "speed", "safety", "life", "phone", "traffic"],
           valuePoints: ["Bold headline & rhyme ('Helmet On, Danger Gone')", "Traffic rules: No overspeeding, no mobile phones", "Visual cues / bulleted warnings", "Issuing Authority: Traffic Police Department"]
         },
         {
           label: "Type 4: Water Conservation / Rainwater Harvesting (3M)",
           prompt: "Design a poster for the Municipal Corporation urging residents to adopt rooftop rainwater harvesting and stop wasting potable water during summer (50 words).",
-          requiredAuthority: /(municipal corporation|municipal)/i,
+          requiredAuthority: /(municipal|nagar nigam|corporation)/i,
           keywords: ["water", "save", "drop", "rainwater", "harvesting", "future"],
           valuePoints: ["Theme title ('Every Drop Counts')", "Practical tips: Fix leaks, rainwater harvesting", "Urgent call to action", "Issuing Authority: Municipal Corporation"]
         },
         {
           label: "Type 5: Book Fair / Reading Campaign (3M)",
           prompt: "Design a poster on behalf of the National Book Trust & School Library Club inviting students to an Annual Book Fair with discounts and author interactions (50 words).",
-          requiredAuthority: /(national book trust|library club)/i,
+          requiredAuthority: /(national book trust|\bnbt\b|library)/i,
           keywords: ["book", "read", "fair", "discount", "author", "date", "venue"],
           valuePoints: ["Inspiring reading slogan ('Books Open Worlds')", "Attractions: 20% discount, meet-the-author", "Date, timing & venue details", "Issuing Authority: National Book Trust / Library Club"]
         }
@@ -4591,6 +4591,120 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
       `;
     }
 
+    // Ways students naturally express each writing keyword (a phone number counts as "contact", "fraud" as "scam"...).
+    const WRITING_KW_EQUIV = {
+      "activa": /activa|scooter|scooty/i,
+      "year": /year|20\d\d|\byrs?\b/i,
+      "model": /model|20\d\d|year|\byrs?\b/i,
+      "condition": /condition|well[- ]maintained|good shape|mint|excellent|working/i,
+      "price": /price|₹|\brs\.?|\binr\b|rupees|negotiable/i,
+      "contact": /contact|call|\bph\b|phone|\bmob|e-?mail|@|\d{5}/i,
+      "wanted": /wanted|required|vacanc|hiring|invit|applications|seek/i,
+      "pgt": /\bpgt\b|post[- ]?graduate teacher|physics teacher|lecturer/i,
+      "m.sc": /m\.?\s?sc|master'?s|post[- ]?graduat/i,
+      "b.ed": /b\.?\s?ed\b/i,
+      "experience": /experience|\bexp\.|years? of teaching/i,
+      "salary": /salary|\bpay\b|remuneration|package|₹|\blpa\b/i,
+      "email": /e-?mail|@/i,
+      "available": /available|to[- ]let|for rent|on rent|vacant/i,
+      "2bhk": /2\s*-?\s*bhk|two[- ]bedroom|2[- ]bedroom/i,
+      "rent": /rent|per month|p\.\s?m\./i,
+      "parking": /parking|garage/i,
+      "power": /power|electricity|backup|inverter/i,
+      "lost": /lost|missing|misplaced/i,
+      "folder": /folder|file|bag|wallet|pouch/i,
+      "mark": /mark|result|certificate/i,
+      "certificates": /certificate|mark\s?sheets?|documents|aadhaar|papers/i,
+      "reward": /reward|compensat|incentive/i,
+      "spoken": /spoken|speaking|conversation|fluency/i,
+      "weekend": /weekend|saturday|sunday/i,
+      "batch": /batch|group|session/i,
+      "students": /student|learner|class xi|class 11|xi\s*[–-]\s*xii/i,
+      "fee": /fee|₹|charges|\bcost/i,
+      "otp": /\botp\b|one[- ]time password/i,
+      "phishing": /phishing|fake (link|message|e-?mail|call)|unknown link|suspicious link/i,
+      "password": /password|\bpin\b/i,
+      "never": /never|don'?t|do not|avoid/i,
+      "report": /report|complain|helpline|1930/i,
+      "cyber": /cyber|online|internet/i,
+      "1930": /1930|helpline/i,
+      "donate": /donat|give blood/i,
+      "life": /\bli(fe|ves)\b|save|family/i,
+      "camp": /camp|drive/i,
+      "date": /date|\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2}|\b\d{1,2}[/.-]\d{1,2}\b/i,
+      "venue": /venue|auditorium|hall|ground|campus/i,
+      "time": /\btime\b|\d{1,2}(:\d{2})?\s*(am|pm|a\.m|p\.m)/i,
+      "speed": /speed|slow down|too fast/i,
+      "safety": /safe|protect|helmet|careful/i,
+      "phone": /phone|mobile|texting/i,
+      "traffic": /traffic|road/i,
+      "save": /save|conserv/i,
+      "rainwater": /rainwater|rain water|rain/i,
+      "harvesting": /harvest/i,
+      "future": /future|tomorrow|generations?/i,
+      "fair": /fair|exhibition|mela/i,
+      "discount": /discount|% off|concession/i,
+      "author": /author|writer/i,
+      "financial": /financ|money|budget|rupee|expens/i,
+      "budget": /budget|plan.{0,20}spend|track.{0,20}expens/i,
+      "saving": /sav(e|ing)|set aside|putting aside|put aside/i,
+      "digital": /digital|online|phone|internet|\bupi\b|\bapps?\b/i,
+      "scam": /scam|fraud|fake|phishing|cheat/i,
+      "privacy": /privacy|private|personal (data|information|details)/i,
+      "stress": /stress|anxi|pressure|tension|exhaust|worr|burn\s?out/i,
+      "mental": /mental|\bmind|emotional|well[- ]?being|resilien/i,
+      "kindness": /kind|compassion|gentle|caring/i,
+      "empathy": /empath|understand|kind|caring|feel heard|are you okay/i,
+      "peer": /peer|friend|classmate/i,
+      "listen": /listen|heard|\bhear\b/i,
+      "support": /support|help|counsel/i,
+      "plastic": /plastic|polythene/i,
+      "waste": /waste|garbage|trash|litter/i,
+      "segregate": /segregat|separat|\bsort|wet and dry|dry and wet/i,
+      "reusable": /reusab|reuse|steel bottle|cloth bag|tiffin/i,
+      "recycle": /recycl/i,
+      "planet": /planet|earth|environment/i,
+      "campus": /campus|school/i,
+      "reading": /\bread/i,
+      "attention": /attention|concentrat/i,
+      "focus": /focus|concentrat|attention/i,
+      "books": /book|novel/i,
+      "reels": /reels?\b|short videos?|shorts|scroll/i,
+      "thinking": /think|reason|reflect/i,
+      "imagination": /imagin|creativ/i,
+      "grandparents": /grand(parent|mother|father|ma|pa)|\bnani|\bdadi|\bnana|\bdada/i,
+      "elders": /elder|older (people|generation)|senior citizens/i,
+      "wisdom": /wisdom|\bwise|experience/i,
+      "patience": /patien|calm/i,
+      "values": /values|morals|manners|principles/i,
+      "family": /family|home/i,
+      "homework": /homework|assignment/i,
+      "revision": /revis/i,
+      "self-study": /self[- ]?study|study on our own|independent stud/i,
+      "practice": /practi[cs]e/i,
+      "sleep": /sleep|\brest\b/i,
+      "smartphone": /smartphone|phone|mobile/i,
+      "distraction": /distract/i,
+      "emergency": /emergenc|urgent/i,
+      "discipline": /disciplin|rules/i,
+      "space": /\bspace|isro|rocket|chandrayaan|mars|moon/i,
+      "technology": /technolog|\btech\b/i,
+      "welfare": /welfare|poverty|\bpoor\b|hunger|hospital|health/i,
+      "innovation": /innovat|research|invent/i,
+      "weather": /weather|cyclone|forecast|monsoon/i,
+      "economy": /econom|\bjobs?\b|employment|\bgdp\b/i,
+      "classroom": /classroom|class|school/i,
+      "teacher": /teacher|mentor/i,
+      "online": /online|virtual|digital|internet/i,
+      "interaction": /interact|discussion|social|face[- ]to[- ]face/i,
+      "community": /communit|society|neighbou?rhood/i,
+      "service": /service|volunteer/i,
+      "voluntary": /voluntar|willing|forced|by choice/i,
+      "civic": /civic|citizen|responsib/i,
+      "marks": /marks|grades|credit|promotion/i,
+      "citizens": /citizen/i
+    };
+
     function evaluateWritingTask(type) {
       const text = document.getElementById(`input-${type}`).value.trim();
       const box = document.getElementById(`eval-${type}`);
@@ -4607,9 +4721,11 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
       const textLower = text.toLowerCase();
       const wc = countWords(text);
 
-      const kwHit = k => textLower.includes(k.toLowerCase()) || vpCoverage(k, text) === 'full';
+      const kwHit = k => (WRITING_KW_EQUIV[k] && WRITING_KW_EQUIV[k].test(text)) || textLower.includes(k.toLowerCase()) || vpCoverage(k, text) === 'full';
       const matchedKws = promptObj.keywords.filter(kwHit);
       const missedKws = promptObj.keywords.filter(k => !kwHit(k));
+      // Only nudge about content when fewer than half the prompt's ideas appear; good answers needn't use every keyword.
+      const thinContent = matchedKws.length < Math.ceil(promptObj.keywords.length / 2);
       const errors = [];
 
       if (/(?<![.\w'-])(u|ur|r|plz|idk|bcuz)(?![.\w'-])/i.test(text)) {
@@ -4617,49 +4733,54 @@ temp. = temperature | min. = minimum | sch. = school | RWAs = Resident Welfare A
       }
 
       if (type === 'advert') {
-        const hasHeading = promptObj.requiredHeading.test(text);
-        if (!hasHeading) errors.push(`<strong>Format Error:</strong> Missing capitalized category heading (${promptObj.headingHint}).`);
+        const firstLine = (text.split('\n').find(l => l.trim()) || '').trim();
+        const letters = firstLine.replace(/[^A-Za-z]/g, '');
+        const isCaps = letters.length > 0 && letters.replace(/[^A-Z]/g, '').length / letters.length >= 0.8;
+        const rightCategory = promptObj.requiredHeading.test(firstLine) && firstLine.split(/\s+/).length <= 8;
+        const hasHeading = rightCategory && isCaps;
+        if (!rightCategory) errors.push(`<strong>Format Error:</strong> Start with a short category heading on its own line (${promptObj.headingHint}).`);
+        else if (!isCaps) errors.push(`<strong>Format Error:</strong> Write the heading "${firstLine}" in CAPITAL LETTERS.`);
         if (wc > 55) errors.push(`<strong>Word-Limit Penalty (${wc}/50 words):</strong> Classified ads must stay within 50 words using concise telegraphic phrases.`);
         if (wc < 20) errors.push(`<strong>Incomplete Content (${wc} words):</strong> Too brief; include essential specifications, price/terms, and contact details.`);
         if (!/(\d{5}|@|contact|ph|phone|email)/i.test(text)) errors.push(`<strong>Missing Contact Value Point:</strong> Always end a classified ad with a phone number or email address.`);
-        if (missedKws.length > 0) errors.push(`<strong>Missing Content Keywords:</strong> Consider including: <em>${missedKws.join(', ')}</em>.`);
+        if (thinContent) errors.push(`<strong>Content Could Be Fuller:</strong> Consider adding details such as: <em>${missedKws.join(', ')}</em>.`);
 
-        const marks = (hasHeading ? 1 : 0) + (matchedKws.length >= 3 ? 1 : 0.5) + (wc <= 55 && wc >= 20 ? 1 : 0.5);
+        const marks = (hasHeading ? 1 : rightCategory ? 0.5 : 0) + (matchedKws.length >= 3 ? 1 : matchedKws.length >= 1 ? 0.5 : 0) + (wc <= 55 && wc >= 20 ? 1 : 0.5);
         box.innerHTML = renderWritingEvalHTML(`CBSE Classified Ad Rubric (3M)`, `${marks} / 3M`, errors, promptObj.valuePoints);
       } else if (type === 'poster') {
-        const hasIssuedLine = /\b(issued|presented|organi[sz]ed)\b[^\n]*\bby\b/i.test(text);
+        const hasIssuedLine = /\b(issued|presented|organi[sz]ed|sponsored|brought to you|an initiative of|on behalf of|courtesy)\b/i.test(text);
         const namesAuthority = promptObj.requiredAuthority.test(text);
         const hasAuthority = hasIssuedLine && namesAuthority;
         if (!hasIssuedLine) errors.push(`<strong>Format Error:</strong> Missing Issuing Authority footer (e.g., "Issued in Public Interest by...").`);
         else if (!namesAuthority) errors.push(`<strong>Format Error:</strong> The footer should name the issuing authority given in the prompt.`);
         if (wc > 55) errors.push(`<strong>Word-Limit Error (${wc}/50 words):</strong> Posters should be crisp and visual (max 50 words), not dense paragraphs.`);
         if (!/(^|\n)\s*[•*✅❌✔✘➤▶-]\s+\S|!|\b(don't|do not|never|say no|stop|save|join|let's|let us)\b/i.test(text)) errors.push(`<strong>Visual/Slogan Error:</strong> Use bulleted action points, catchy rhymes, or imperative slogans.`);
-        if (missedKws.length > 0) errors.push(`<strong>Missing Theme Value Points:</strong> Include key terms like: <em>${missedKws.join(', ')}</em>.`);
+        if (thinContent) errors.push(`<strong>Theme Could Be Fuller:</strong> Consider adding points such as: <em>${missedKws.join(', ')}</em>.`);
 
-        const marks = (hasAuthority ? 1 : (hasIssuedLine || namesAuthority) ? 0.5 : 0) + (matchedKws.length >= 3 ? 1 : 0.5) + (wc <= 55 ? 1 : 0.5);
+        const marks = (hasAuthority ? 1 : (hasIssuedLine || namesAuthority) ? 0.5 : 0) + (matchedKws.length >= 3 ? 1 : matchedKws.length >= 1 ? 0.5 : 0) + (wc <= 55 && wc >= 15 ? 1 : 0.5);
         box.innerHTML = renderWritingEvalHTML(`CBSE Poster Rubric (3M)`, `${marks} / 3M`, errors, promptObj.valuePoints);
       } else if (type === 'speech') {
-        const hasGreeting = /(principal|teachers|friends|morning)/i.test(text);
-        const hasClosing = /thank you/i.test(text);
+        const hasGreeting = /(principal|teachers|friends|good (morning|afternoon|evening)|audience|everyone)/i.test(text);
+        const hasClosing = /(thank(s| you)|grateful for your|jai hind)/i.test(text);
         if (!hasGreeting) errors.push(`<strong>Salutation Format Error:</strong> Begin by formally addressing the Principal, teachers, and fellow students.`);
-        if (!hasClosing) errors.push(`<strong>Closing Format Error:</strong> End your speech formally with "Thank you".`);
+        if (!hasClosing) errors.push(`<strong>Closing Format Error:</strong> End your speech formally, e.g. "Thank you".`);
         if (wc < 110) errors.push(`<strong>Under-length Error (${wc} words):</strong> Expand your arguments to meet the 120–150 word CBSE requirement.`);
         if (wc > 165) errors.push(`<strong>Over-length Error (${wc} words):</strong> Trim excess words to stay within the 120–150 word limit.`);
-        if (missedKws.length > 1) errors.push(`<strong>Missing Content Value Points:</strong> Address key prompt dimensions: <em>${missedKws.join(', ')}</em>.`);
+        if (thinContent) errors.push(`<strong>Content Could Be Fuller:</strong> Consider developing ideas such as: <em>${missedKws.join(', ')}</em>.`);
 
-        const marks = (hasGreeting && hasClosing ? 1 : 0.5) + (matchedKws.length >= 3 ? 2 : 1) + (wc >= 110 && wc <= 165 ? 2 : 1);
+        const marks = (hasGreeting && hasClosing ? 1 : 0.5) + (matchedKws.length >= 3 ? 2 : matchedKws.length >= 1 ? 1 : 0) + (wc >= 110 && wc <= 165 ? 2 : wc >= 60 ? 1 : 0.5);
         box.innerHTML = renderWritingEvalHTML(`CBSE Speech Rubric (5M)`, `${marks} / 5M`, errors, promptObj.valuePoints);
       } else if (type === 'debate') {
-        const hasSalutation = /(judges|chair|opponents)/i.test(text);
-        const hasStance = /(favour of|against the motion|oppose)/i.test(text);
-        const hasRebuttal = /(opponents?\s+(may|might|will|would|could|claims?|argues?|says?|believes?|feels?)|however|on the contrary|critics|while some argue|some (may|might) argue|it is (often )?argued|contrary to)/i.test(text);
+        const hasSalutation = /(judges?|chair|opponents?|jury|moderator)/i.test(text);
+        const hasStance = /(in (favour|favor) of|(for|against) (the|this) motion|(support|supporting|oppose|opposing|propose|proposing) (the|this) motion|\bi (firmly |strongly |wholeheartedly )?(support|oppose)\b|\bstand (firmly |strongly )?(for|against)\b)/i.test(text);
+        const hasRebuttal = /(opponents?\s+(may|might|will|would|could|claims?|argues?|says?|believes?|feels?)|however|on the contrary|critics|while some argue|some (people )?(may|might|say|believe|argue|claim|feel)|it (is|may be) (often )?argued|contrary to|(the )?other side|opposition (says|claims|argues|believes)|those who (say|argue|believe|claim)|admittedly|one (may|might|could) argue|detractors|naysayers)/i.test(text);
         if (!hasSalutation) errors.push(`<strong>Format Error:</strong> Address "Honourable Judges, respected teachers, and worthy opponents" in the opening.`);
         if (!hasStance) errors.push(`<strong>Missing Stance Error:</strong> Explicitly state whether you speak "in favour of" or "against" the motion in Paragraph 1.`);
         if (!hasRebuttal) errors.push(`<strong>Weak Argumentation Error:</strong> A high-scoring CBSE debate must rebut an opponent's point (e.g., "My worthy opponent may argue... however...").`);
         if (wc < 110 || wc > 165) errors.push(`<strong>Word-Count Error (${wc} words):</strong> Keep your debate within 120–150 words.`);
-        if (missedKws.length > 1) errors.push(`<strong>Missing Content Value Points:</strong> Weave in prompt concepts: <em>${missedKws.join(', ')}</em>.`);
+        if (thinContent) errors.push(`<strong>Content Could Be Fuller:</strong> Consider developing ideas such as: <em>${missedKws.join(', ')}</em>.`);
 
-        const marks = (hasSalutation && hasStance ? 1 : 0.5) + (matchedKws.length >= 3 && hasRebuttal ? 2 : 1) + (wc >= 110 && wc <= 165 ? 2 : 1);
+        const marks = (hasSalutation && hasStance ? 1 : 0.5) + (matchedKws.length >= 3 && hasRebuttal ? 2 : matchedKws.length >= 1 ? 1 : 0.5) + (wc >= 110 && wc <= 165 ? 2 : wc >= 60 ? 1 : 0.5);
         box.innerHTML = renderWritingEvalHTML(`CBSE Debate Rubric (5M)`, `${marks} / 5M`, errors, promptObj.valuePoints);
       }
     }
