@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV Hinoo Reads</title>
+<meta name="description" content="The reading community of PM SHRI Kendriya Vidyalaya Hinoo, Ranchi — reviews, favourite lines and reading challenges by our students.">
+<meta name="theme-color" content="#1E2A5E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2A5E;        /* KVS-style deep blue: headings, nav */
+  --ink-soft:#4A5487;
+  --text:#1C1F2E;
+  --muted:#5D6275;
+  --paper:#F6F7FB;      /* cool page white */
+  --card:#FFFFFF;
+  --line:#DDE0EC;
+  --gold:#E3A21A;  /* Subarnarekha */
+  --blue:#1F86C2;  /* Teesta */
+  --green:#2E9A59; /* Alakananda */
+  --red:#D2453A;   /* Ravi */
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --read:"Literata", Georgia, "Noto Serif Devanagari", "Noto Serif Bengali", serif;
+  --ui:system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--ui);font-size:16px;line-height:1.5}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header & nav ---------- */
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{color:#D9DEF5;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:.95rem}
+nav.main a[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff}
+nav.main a.cta{background:var(--gold);color:var(--ink)}
+.bottom-nav{display:none}
+@media (max-width:760px){
+  nav.main{display:none}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:.72rem;font-weight:600;color:var(--muted);text-decoration:none}
+  .bottom-nav a svg{width:22px;height:22px}
+  .bottom-nav a[aria-current="page"]{color:var(--ink)}
+  .bottom-nav a.share-tab span.pill{background:var(--gold);color:var(--ink);border-radius:14px;padding:4px 12px;display:flex}
+  main{padding-bottom:84px}
+}
+.demo-bar{background:#FFF4D6;color:#5B4300;font-size:.85rem;padding:8px 0;border-bottom:1px solid #F0DCA0}
+.demo-bar code{background:#fff;padding:1px 6px;border-radius:4px;font-weight:700}
+
+/* ---------- hero shelf ---------- */
+.hero{background:var(--ink);color:#fff;padding:26px 0 0;overflow:hidden}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,5.4rem);line-height:.92;letter-spacing:-.035em;margin:0;max-width:9ch}
+.hero .lede{font-family:var(--read);font-size:1.08rem;color:#D9DEF5;max-width:46ch;margin:14px 0 0}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.ribbon{background:var(--gold);color:var(--ink);font-weight:800;font-family:var(--display);padding:14px 14px 22px;width:112px;text-align:center;line-height:1.1;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);align-self:start}
+.ribbon b{display:block;font-size:2.4rem;letter-spacing:-.03em}
+.ribbon small{display:block;font-size:.75rem;font-weight:600}
+.shelf{margin-top:26px;display:flex;align-items:flex-end;gap:3px;min-height:220px;padding:0 4px;overflow-x:auto;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.spine{flex:none;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;border:0;padding:8px 0;color:#fff;transform-origin:bottom center;transition:transform .2s ease}
+.spine:hover,.spine:focus-visible{transform:translateY(-8px)}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:600;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:100%}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(0,0,0,.18)}
+.spine::before{top:12px}.spine::after{bottom:14px}
+.spine.empty{background:rgba(255,255,255,.08)!important;cursor:default}
+.spine.empty:hover{transform:none}
+.spine.add{background:transparent!important;border:2px dashed rgba(255,255,255,.5);color:#fff;text-decoration:none}
+.plank{height:14px;background:#C8913A;box-shadow:0 6px 0 #9C6C25}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.shelf.anim .spine{animation:rise .5s cubic-bezier(.2,.9,.3,1.2) both}
+
+/* ---------- sections ---------- */
+section.block{padding:30px 0 6px}
+h2{font-family:var(--display);font-weight:800;font-size:1.7rem;letter-spacing:-.02em;color:var(--ink);margin:0 0 4px}
+h3{font-family:var(--display);font-weight:600;font-size:1.2rem;margin:0 0 4px;color:var(--ink)}
+.sub{color:var(--muted);margin:0 0 16px}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row-head a{font-weight:600}
+.stats-line{font-family:var(--read);font-size:1.05rem;color:var(--text);margin:0}
+.stats-line b{font-family:var(--display);color:var(--ink);font-size:1.35rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.challenge{border-left:8px solid var(--gold)}
+.challenge h3{font-size:1.35rem}
+.botw{display:flex;gap:14px;align-items:flex-start}
+.kicker{font-size:.85rem;font-weight:700;color:var(--ink-soft);margin:0 0 6px}
+
+/* ---------- covers & review cards ---------- */
+.cover{flex:none;width:72px;height:104px;border-radius:3px 8px 8px 3px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:7px;color:#fff;font-family:var(--display);font-weight:800;font-size:.66rem;line-height:1.1;box-shadow:inset 6px 0 0 rgba(0,0,0,.18)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid-reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.review .head{display:flex;gap:14px}
+.review .title{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.2;color:var(--ink);margin:0}
+.review .author{color:var(--muted);font-size:.92rem;margin:2px 0 6px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
+.stars .off{color:#D7D9E3}
+.mood{display:inline-block;background:#EEF0F8;color:var(--ink);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:600;margin-left:6px}
+.review .body{font-family:var(--read);font-size:1rem;line-height:1.65;margin:0;white-space:pre-line}
+.review .body.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.six{font-family:var(--read);font-style:italic;color:var(--ink-soft);margin:0}
+.byline{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);margin-top:auto;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.byline strong{color:var(--text)}
+.tag-ch{font-size:.78rem;font-weight:700;color:#7A5400;background:#FFF1CC;border-radius:6px;padding:1px 7px}
+.more-btn{background:none;border:0;color:var(--ink);font-weight:700;padding:0;cursor:pointer;align-self:flex-start}
+
+/* ---------- quote wall ---------- */
+.wall{columns:3 260px;column-gap:14px}
+.quote{break-inside:avoid;margin:0 0 14px;padding:20px 18px 16px;border-radius:14px;position:relative;color:var(--text)}
+.quote::before{content:"\201C";font-family:var(--read);font-size:4.2rem;line-height:.6;display:block;height:26px;opacity:.55}
+.quote blockquote{margin:0;font-family:var(--read);font-size:1.12rem;line-height:1.55}
+.quote .src{margin:12px 0 0;font-size:.9rem;font-weight:600}
+.quote .why{margin:8px 0 0;font-size:.9rem;color:var(--muted);font-family:var(--read);font-style:italic}
+.quote .byline{margin-top:10px}
+
+/* ---------- league ---------- */
+.stacks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;min-height:230px;padding-top:10px}
+.stack{display:flex;flex-direction:column;align-items:center;gap:6px}
+.stack .pile{width:100%;max-width:120px;display:flex;flex-direction:column-reverse;gap:2px;min-height:6px;transition:height .6s ease}
+.stack .pile i{display:block;height:12px;border-radius:2px;opacity:.95}
+.stack .pts{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--ink)}
+.stack .nm{font-weight:700;font-size:.85rem;text-align:center;word-break:break-word}
+.stack .rank{font-size:.78rem;color:var(--muted)}
+.mini-league{display:flex;flex-direction:column;gap:9px}
+.mini-league .lrow{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.mini-league .bar{height:14px;border-radius:7px;background:#EEF0F8;overflow:hidden}
+.mini-league .bar i{display:block;height:100%;border-radius:7px}
+.mini-league .lrow b{text-align:right;font-family:var(--display);color:var(--ink)}
+table.readers{width:100%;border-collapse:collapse;font-size:.95rem}
+table.readers th,table.readers td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+table.readers th{font-size:.82rem;color:var(--muted);font-weight:700}
+table.readers td.n{text-align:right;font-family:var(--display);font-weight:800;color:var(--ink)}
+
+/* ---------- forms ---------- */
+.seg{display:flex;background:#E7EAF4;border-radius:12px;padding:4px;gap:4px;margin:0 0 18px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;border:0;background:none;padding:10px 8px;border-radius:9px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(30,42,94,.15)}
+form.share{display:flex;flex-direction:column;gap:16px}
+fieldset{border:0;margin:0;padding:0}
+legend,label.l{display:block;font-weight:700;color:var(--ink);margin-bottom:6px;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+input[type=text],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+textarea{min-height:150px;resize:vertical;font-family:var(--read);line-height:1.6}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(30,42,94,.15)}
+.fields2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.fields2{grid-template-columns:1fr}}
+.code-ok{color:var(--green);font-weight:700}
+.code-bad{color:var(--red);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:7px 14px;font-weight:600;font-size:.92rem}
+.chips input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.rate{display:flex;gap:4px}
+.rate button{border:0;background:none;font-size:2rem;line-height:1;color:#D7D9E3;cursor:pointer;padding:0 2px}
+.rate button.on{color:var(--gold)}
+.check{display:flex;gap:10px;align-items:flex-start;background:#FFF8E5;border:1px solid #F3DFA6;border-radius:10px;padding:12px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:13px 20px;font-weight:800;font-family:var(--display);font-size:1.02rem;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:8px 13px;font-size:.88rem;border-radius:9px}
+.btn.danger{background:#fff;color:var(--red);border:1.5px solid #F0C9C5}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.err{color:var(--red);font-weight:600;margin:0}
+.done{text-align:center;padding:30px 18px}
+.done h2{font-size:1.9rem}
+.count{float:right;font-weight:600;color:var(--muted);font-size:.82rem}
+.empty-note{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:6px 13px;font-weight:600;font-size:.88rem;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.center{text-align:center;margin:18px 0}
+
+/* ---------- admin ---------- */
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.adm-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;font-weight:700;cursor:pointer}
+.adm-tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.q-item .meta{font-size:.85rem;color:var(--muted);margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-item .type{font-weight:800;color:var(--ink);background:#EEF0F8;border-radius:6px;padding:1px 8px}
+.q-item .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.q-item .actions input{width:70px;padding:7px 8px}
+.q-item .txt{font-family:var(--read);white-space:pre-line;margin:6px 0}
+.codes{width:100%;border-collapse:collapse;font-size:.95rem}
+.codes td,.codes th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+.codes td.c{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+footer{padding:36px 0 40px;color:var(--muted);font-size:.85rem}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="KV Hinoo Reads home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="6" height="20" rx="1" fill="#E3A21A"/><rect x="10" y="3" width="5" height="23" rx="1" fill="#1F86C2"/><rect x="16" y="8" width="6" height="18" rx="1" fill="#2E9A59"/><rect x="22.5" y="5" width="4.5" height="21" rx="1" fill="#D2453A" transform="rotate(8 24 16)"/><rect x="1" y="26" width="28" height="3" rx="1" fill="#fff"/></svg>
+      KV Hinoo Reads
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#quotes">Reading wall</a>
+      <a href="#league">House league</a>
+      <a href="#share" class="cta">Share your reading</a>
+    </nav>
+  </div>
+</header>
+<div id="demoBar"></div>
+<main id="app" tabindex="-1"></main>
+<nav class="bottom-nav" aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/></svg>Reviews</a>
+  <a href="#share" class="share-tab"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>Share</a>
+  <a href="#quotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v4H8a4 4 0 0 0-1 3v2M14 7h4v4h-3a4 4 0 0 0-1 3v2"/></svg>Wall</a>
+  <a href="#league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>League</a>
+</nav>
+<footer>
+  <div class="wrap">
+    <p>KV Hinoo Reads is the reading community of PM SHRI Kendriya Vidyalaya Hinoo, 1st Shift, Ranchi.</p>
+    <p>Every post is checked by our editors before it appears. Students are shown by first name, class and house only.</p>
+    <p><a href="#admin">Editors' desk</a></p>
+  </div>
+</footer>
+
+<script type="module">
+/* =====================================================================
+   SETTINGS — edit this block only.
+   Paste your Firebase web-app config here (see SETUP.md, step 3).
+   While apiKey is empty the site runs in DEMO MODE with sample posts
+   saved only in your own browser.
+   ===================================================================== */
+const CONFIG = {
+  firebase: {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    appId: ""
+  },
+  houses: [
+    { name: "Subarnarekha", color: "#E3A21A" },
+    { name: "Teesta",       color: "#1F86C2" },
+    { name: "Alakananda",   color: "#2E9A59" },
+    { name: "Ravi",         color: "#D2453A" }
+  ],
+  points: { log: 1, review: 10, quote: 3, challengeBonus: 5 },
+  campaign: {
+    start: "2026-11-15",
+    end: "2026-12-15",
+    title: "KVS Reading and Literacy Campaign",
+    theme: "One Month, Many Books, A Lifelong Habit"
+  },
+  moods: ["Gripping", "Heartwarming", "Funny", "Thought-provoking", "Sad", "Scary", "Inspiring", "Slow but worth it"],
+  languages: ["English", "Hindi", "Bengali", "Sanskrit", "Other"]
+};
+/* ===================================================================== */
+
+const DEMO = !CONFIG.firebase.apiKey;
+const HOUSE = Object.fromEntries(CONFIG.houses.map(h => [h.name, h.color]));
+const COLL = { log: "logs", review: "reviews", quote: "quotes" };
+
+/* ---------- small helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const daysBetween = (a, b) => { if (!a || !b) return null; const d = Math.round((new Date(b) - new Date(a)) / 864e5) + 1; return d > 0 && d < 400 ? d : null; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("kvhr_" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("kvhr_" + k, JSON.stringify(v)); } catch {} }
+};
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2800);
+}
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.max(0, Math.min(255, Math.round(v + (amt < 0 ? v * amt : (255 - v) * amt))));
+  return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, "0")).join("");
+}
+function campaignDay() {
+  const s = new Date(CONFIG.campaign.start + "T00:00:00"), e = new Date(CONFIG.campaign.end + "T00:00:00");
+  const now = new Date(todayISO() + "T00:00:00");
+  const total = Math.round((e - s) / 864e5) + 1;
+  const day = Math.round((now - s) / 864e5) + 1;
+  return { day, total, before: day < 1, after: day > total };
+}
+async function findCover(title, author) {
+  try {
+    const u = `https://openlibrary.org/search.json?title=${encodeURIComponent(title)}${author ? "&author=" + encodeURIComponent(author) : ""}&limit=1&fields=cover_i`;
+    const r = await fetch(u); if (!r.ok) return "";
+    const j = await r.json(); const id = j.docs?.[0]?.cover_i;
+    return id ? `https://covers.openlibrary.org/b/id/${id}-M.jpg` : "";
+  } catch { return ""; }
+}
+function csv(rows) {
+  if (!rows.length) return "";
+  const keys = [...new Set(rows.flatMap(r => Object.keys(r)))];
+  const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return [keys.join(","), ...rows.map(r => keys.map(k => cell(r[k])).join(","))].join("\n");
+}
+function download(name, text) {
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  } catch { toast("Download blocked here. Use Copy instead."); }
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { toast("Copy was blocked by the browser"); }
+}
+
+/* =====================================================================
+   DATA LAYER — one interface, two back ends (Firebase or demo)
+   ===================================================================== */
+function emptyStats() { return { houses: Object.fromEntries(CONFIG.houses.map(h => [h.name, 0])), counts: { log: 0, review: 0, quote: 0 }, readers: {} }; }
+const readerKey = d => `${d.cls}|${d.name.trim().toLowerCase()}`;
+function publicCopy(sub, pts, extra = {}) {
+  const keep = ["type", "name", "cls", "house", "title", "author", "rating", "mood", "text", "sixWords", "lang", "startDate", "endDate", "quote", "why", "challenge", "challengeTitle"];
+  const o = {}; for (const k of keep) if (sub[k] !== undefined && sub[k] !== "") o[k] = sub[k];
+  o.days = daysBetween(sub.startDate, sub.endDate) || null;
+  o.points = pts; return Object.assign(o, extra);
+}
+
+function makeDemoDB() {
+  const now = Date.now();
+  const seed = {
+    codes: { "6A-READ": "6A", "8B-READ": "8B", "11C-READ": "11C" },
+    site: {
+      challenge: { title: "A book older than your grandparents", desc: "Pick any book first published before 1960. The library's classics shelf and Project Gutenberg are good places to start." },
+      bookOfWeek: { title: "Malgudi Days", author: "R. K. Narayan", note: "Picked by the Class 9 reading circle. Short stories, perfect for the daily reading period." }
+    },
+    reviews: [
+      { name: "Ananya K.", cls: "9A", house: "Teesta", title: "The Secret Garden", author: "Frances Hodgson Burnett", rating: 5, mood: "Heartwarming", lang: "English", startDate: "2026-11-15", endDate: "2026-11-19", text: "Mary starts out as the rudest girl in the book and somehow you still want her to be happy. The garden waking up in spring felt like it was happening to her too. I read the last chapter twice.", sixWords: "A locked door, a softened heart.", challenge: true, challengeTitle: "A book older than your grandparents" },
+      { name: "Rohit M.", cls: "11C", house: "Ravi", title: "Wings of Fire", author: "A. P. J. Abdul Kalam", rating: 4, mood: "Inspiring", lang: "English", startDate: "2026-11-10", endDate: "2026-11-17", text: "I expected a science book and got a story about a boy from Rameswaram who sold newspapers. The middle part about rockets is slow, but the way he talks about his teachers made me look at mine differently.", sixWords: "Small town, big sky, bigger dreams." },
+      { name: "Sneha T.", cls: "7B", house: "Alakananda", title: "Ruskin Bond's Book of Nature", author: "Ruskin Bond", rating: 5, mood: "Heartwarming", lang: "English", startDate: "2026-11-15", endDate: "2026-11-18", text: "Every story is like sitting at a window in the hills. My favourite one is about the cherry tree that grows with the boy.", sixWords: "" },
+      { name: "Aditya P.", cls: "8B", house: "Subarnarekha", title: "Godan", author: "Premchand", rating: 4, mood: "Sad", lang: "Hindi", startDate: "2026-11-03", endDate: "2026-11-16", text: "होरी की कहानी पढ़ते हुए लगा जैसे गाँव मेरे सामने है। गाय खरीदने का एक छोटा सा सपना कितना भारी हो सकता है, यह इस किताब ने सिखाया।", sixWords: "एक गाय, एक सपना, पूरी ज़िंदगी।" }
+    ],
+    quotes: [
+      { name: "Priya S.", cls: "10A", house: "Teesta", quote: "It is nothing to die. It is frightful not to live.", title: "Les Misérables", author: "Victor Hugo", why: "I read this the night before my exam and it made me less scared." },
+      { name: "Arjun D.", cls: "12A", house: "Ravi", quote: "Where the mind is without fear and the head is held high.", title: "Gitanjali", author: "Rabindranath Tagore", why: "We recited it in assembly and I finally understood it." },
+      { name: "Kavya R.", cls: "6A", house: "Alakananda", quote: "For the strength of the Pack is the Wolf, and the strength of the Wolf is the Pack.", title: "The Second Jungle Book", author: "Rudyard Kipling", why: "" },
+      { name: "Sahil N.", cls: "9C", house: "Subarnarekha", quote: "Why, sometimes I've believed as many as six impossible things before breakfast.", title: "Through the Looking-Glass", author: "Lewis Carroll", why: "Good thing to remember during board year." }
+    ],
+    logs: [
+      { name: "Meera J.", cls: "6A", house: "Subarnarekha", title: "Panchatantra Tales", author: "Vishnu Sharma", startDate: "2026-11-17" },
+      { name: "Kunal B.", cls: "10B", house: "Teesta", title: "Animal Farm", author: "George Orwell", startDate: "2026-11-16" },
+      { name: "Riya G.", cls: "8C", house: "Ravi", title: "Little Women", author: "Louisa May Alcott", startDate: "2026-11-15" }
+    ]
+  };
+  let S = store.get("demo", null);
+  if (!S) {
+    S = { codes: seed.codes, site: seed.site, pending: [], stats: emptyStats(), reviews: [], quotes: [], logs: [] };
+    let t = now - 3 * 864e5;
+    const add = (type, d) => {
+      const pts = CONFIG.points[type] + (d.challenge ? CONFIG.points.challengeBonus : 0);
+      const doc = { id: "d" + Math.random().toString(36).slice(2, 9), ...publicCopy({ type, ...d }, pts), approvedAt: (t += 36e5) };
+      S[COLL[type]].unshift(doc); bump(S.stats, doc, pts);
+    };
+    seed.logs.forEach(d => add("log", d)); seed.quotes.forEach(d => add("quote", d)); seed.reviews.forEach(d => add("review", d));
+    // a little head start so the league looks alive
+    Object.assign(S.stats.houses, { Subarnarekha: S.stats.houses.Subarnarekha + 42, Teesta: S.stats.houses.Teesta + 57, Alakananda: S.stats.houses.Alakananda + 35, Ravi: S.stats.houses.Ravi + 49 });
+    S.pending.push({ id: "p1", type: "review", name: "Tanvi L.", cls: "8B", house: "Alakananda", title: "Charlotte's Web", author: "E. B. White", rating: 5, mood: "Sad", lang: "English", startDate: "2026-11-14", endDate: "2026-11-18", text: "I cried at the end and I am not even embarrassed. Wilbur is the best pig in any book.", sixWords: "Some pig. Some spider. Some friendship.", challenge: true, challengeTitle: seed.site.challenge.title, createdAt: now });
+    S.pending.push({ id: "p2", type: "log", name: "Ishaan V.", cls: "11C", house: "Teesta", title: "The Old Man and the Sea", author: "Ernest Hemingway", startDate: "2026-11-18", createdAt: now });
+  }
+  const save = () => store.set("demo", S);
+  let adminOn = false, listener = () => {};
+  return {
+    mode: "demo",
+    async checkCode(code) { return S.codes[code] || null; },
+    async submit(d) { S.pending.push({ ...d, id: "p" + Date.now(), createdAt: Date.now() }); save(); },
+    async getStats() { return S.stats; },
+    async getSite() { return S.site; },
+    async list(type, n = 12, cursor = 0) { const all = S[COLL[type]]; return { items: all.slice(cursor, cursor + n), cursor: cursor + n < all.length ? cursor + n : null }; },
+    onAuth(cb) { listener = cb; cb(adminOn ? { user: { email: "demo-editor@school", uid: "demo" }, isAdmin: true } : { user: null }); },
+    async signIn() { adminOn = true; listener({ user: { email: "demo-editor@school", uid: "demo" }, isAdmin: true }); },
+    async signOut() { adminOn = false; listener({ user: null }); },
+    async pending() { return [...S.pending].sort((a, b) => a.createdAt - b.createdAt); },
+    async approve(sub, pts, edits = {}) {
+      const doc = { id: sub.id, ...publicCopy({ ...sub, ...edits }, pts), approvedAt: Date.now() };
+      S[COLL[sub.type]].unshift(doc); bump(S.stats, doc, pts);
+      S.pending = S.pending.filter(p => p.id !== sub.id); save();
+    },
+    async reject(id) { S.pending = S.pending.filter(p => p.id !== id); save(); },
+    async saveSite(site) { S.site = site; save(); },
+    async genCodes(list) { const out = list.map(cls => ({ code: makeCode(cls), cls })); out.forEach(o => S.codes[o.code] = o.cls); save(); return out; },
+    async listCodes() { return Object.entries(S.codes).map(([code, cls]) => ({ code, cls })); },
+    async deleteCode(code) { delete S.codes[code]; save(); },
+    async exportAll() { return { reviews: S.reviews, quotes: S.quotes, logs: S.logs }; },
+    reset() { try { localStorage.removeItem("kvhr_demo"); } catch {} location.reload(); }
+  };
+}
+function bump(stats, d, pts) {
+  stats.houses[d.house] = (stats.houses[d.house] || 0) + pts;
+  stats.counts[d.type] = (stats.counts[d.type] || 0) + 1;
+  const k = readerKey(d); const r = stats.readers[k] || { name: d.name, cls: d.cls, house: d.house, points: 0, finished: 0 };
+  r.points += pts; if (d.type === "review") r.finished += 1; stats.readers[k] = r;
+}
+function makeCode(cls) {
+  const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = "";
+  const r = crypto.getRandomValues(new Uint32Array(4)); for (const x of r) s += A[x % A.length];
+  return `${cls}-${s}`;
+}
+
+async function makeFirebaseDB() {
+  const V = "10.12.2";
+  const [{ initializeApp }, fs, au] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`)
+  ]);
+  const app = initializeApp(CONFIG.firebase);
+  const db = fs.getFirestore(app), auth = au.getAuth(app);
+  const { doc, getDoc, setDoc, addDoc, collection, query, orderBy, limit, startAfter, getDocs, deleteDoc, serverTimestamp, increment, writeBatch } = fs;
+  const statsRef = doc(db, "meta", "stats"), siteRef = doc(db, "meta", "site");
+  const ms = v => v?.toMillis ? v.toMillis() : v;
+  return {
+    mode: "firebase",
+    async checkCode(code) { try { const s = await getDoc(doc(db, "classCodes", code)); return s.exists() ? s.data().cls : null; } catch { return null; } },
+    async submit(d) { await addDoc(collection(db, "submissions"), { ...d, status: "pending", createdAt: serverTimestamp() }); },
+    async getStats() { const s = await getDoc(statsRef); const e = emptyStats(); if (!s.exists()) return e; const v = s.data(); return { houses: { ...e.houses, ...(v.houses || {}) }, counts: { ...e.counts, ...(v.counts || {}) }, readers: v.readers || {} }; },
+    async getSite() { const s = await getDoc(siteRef); return s.exists() ? s.data() : { challenge: {}, bookOfWeek: {} }; },
+    async list(type, n = 12, cursor = null) {
+      const parts = [collection(db, COLL[type]), orderBy("approvedAt", "desc")];
+      if (cursor) parts.push(startAfter(cursor)); parts.push(limit(n));
+      const snap = await getDocs(query(...parts));
+      return { items: snap.docs.map(d => ({ id: d.id, ...d.data(), approvedAt: ms(d.data().approvedAt) })), cursor: snap.docs.length === n ? snap.docs[snap.docs.length - 1] : null };
+    },
+    onAuth(cb) {
+      au.onAuthStateChanged(auth, async user => {
+        if (!user) return cb({ user: null });
+        let isAdmin = false; try { isAdmin = (await getDoc(doc(db, "admins", user.uid))).exists(); } catch {}
+        cb({ user, isAdmin });
+      });
+    },
+    async signIn() { await au.signInWithPopup(auth, new au.GoogleAuthProvider()); },
+    async signOut() { await au.signOut(auth); },
+    async pending() { const s = await getDocs(query(collection(db, "submissions"), orderBy("createdAt", "asc"), limit(60))); return s.docs.map(d => ({ id: d.id, ...d.data(), createdAt: ms(d.data().createdAt) })); },
+    async approve(sub, pts, edits = {}) {
+      const merged = { ...sub, ...edits };
+      const extra = { approvedAt: serverTimestamp() };
+      if (sub.type !== "quote" && merged.title) { const c = await findCover(merged.title, merged.author); if (c) extra.coverUrl = c; }
+      const data = publicCopy(merged, pts, extra);
+      const b = writeBatch(db);
+      b.set(doc(db, COLL[sub.type], sub.id), data);
+      const r = { name: merged.name, cls: merged.cls, house: merged.house, points: increment(pts) };
+      if (sub.type === "review") r.finished = increment(1);
+      b.set(statsRef, { houses: { [merged.house]: increment(pts) }, counts: { [sub.type]: increment(1) }, readers: { [readerKey(merged)]: r } }, { merge: true });
+      b.delete(doc(db, "submissions", sub.id));
+      await b.commit();
+    },
+    async reject(id) { await deleteDoc(doc(db, "submissions", id)); },
+    async saveSite(site) { await setDoc(siteRef, site); },
+    async genCodes(list) { const out = list.map(cls => ({ code: makeCode(cls), cls })); const b = writeBatch(db); out.forEach(o => b.set(doc(db, "classCodes", o.code), { cls: o.cls })); await b.commit(); return out; },
+    async listCodes() { const s = await getDocs(collection(db, "classCodes")); return s.docs.map(d => ({ code: d.id, cls: d.data().cls })); },
+    async deleteCode(code) { await deleteDoc(doc(db, "classCodes", code)); },
+    async exportAll() {
+      const out = {};
+      for (const t of ["reviews", "quotes", "logs"]) { const s = await getDocs(collection(db, t)); out[t] = s.docs.map(d => ({ id: d.id, ...d.data(), approvedAt: ms(d.data().approvedAt) })); }
+      return out;
+    }
+  };
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+let DB;
+const app = $("#app");
+
+function coverHTML(d, w = 72, h = 104) {
+  const c = HOUSE[d.house] || "#4A5487";
+  const bg = `linear-gradient(160deg, ${shade(c, .1)}, ${shade(c, -.35)})`;
+  const img = d.coverUrl ? `<img src="${esc(d.coverUrl)}" alt="" loading="lazy" onerror="this.remove()">` : "";
+  return `<div class="cover" style="width:${w}px;height:${h}px;background:${bg}" aria-hidden="true">${esc(d.title || "")}${img}</div>`;
+}
+const starsHTML = n => `<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+const bylineHTML = d => `<div class="byline"><span class="dot" style="background:${HOUSE[d.house] || "#999"}"></span><strong>${esc(d.name)}</strong> <span>Class ${esc(d.cls)}, ${esc(d.house)}</span></div>`;
+
+function reviewHTML(d, full = false) {
+  const days = d.days ? `Read in ${plural(d.days, "day")}` : "";
+  return `<article class="review">
+    <div class="head">${coverHTML(d)}
+      <div><h3 class="title">${esc(d.title)}</h3>
+        <p class="author">${esc(d.author || "")}</p>
+        <div>${starsHTML(d.rating || 0)}${d.mood ? `<span class="mood">${esc(d.mood)}</span>` : ""}</div>
+      </div></div>
+    ${d.sixWords ? `<p class="six">“${esc(d.sixWords)}”</p>` : ""}
+    <p class="body ${full ? "" : "clamp"}" lang="${d.lang === "Hindi" ? "hi" : d.lang === "Bengali" ? "bn" : "en"}">${esc(d.text)}</p>
+    ${!full && (d.text || "").length > 260 ? `<button class="more-btn" data-more>Read the full review</button>` : ""}
+    ${d.challenge ? `<span class="tag-ch">Challenge entry${d.challengeTitle ? ": " + esc(d.challengeTitle) : ""}</span>` : ""}
+    ${bylineHTML(d)}${days ? `<div class="byline" style="margin-top:0">${days}</div>` : ""}
+  </article>`;
+}
+function quoteHTML(d) {
+  const c = HOUSE[d.house] || "#888";
+  return `<figure class="quote" style="background:${shade(c, .86)};border-top:5px solid ${c}">
+    <blockquote>${esc(d.quote)}</blockquote>
+    <figcaption><p class="src">${esc(d.title)}${d.author ? ", " + esc(d.author) : ""}</p>
+    ${d.why ? `<p class="why">${esc(d.why)}</p>` : ""}${bylineHTML(d)}</figcaption>
+  </figure>`;
+}
+function wireMore(root) {
+  root.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { b.previousElementSibling.classList.remove("clamp"); b.remove(); });
+}
+function sortedHouses(stats) {
+  return CONFIG.houses.map(h => ({ ...h, pts: stats.houses[h.name] || 0 })).sort((a, b) => b.pts - a.pts);
+}
+
+/* ---------- HOME ---------- */
+async function viewHome() {
+  const [stats, site, rv, qt, lg] = await Promise.all([DB.getStats(), DB.getSite(), DB.list("review", 16), DB.list("quote", 4), DB.list("log", 8)]);
+  const cd = campaignDay();
+  const ribbon = cd.before ? `<div class="ribbon"><small>Campaign starts</small><b>15</b><small>November</small></div>`
+    : cd.after ? `<div class="ribbon"><small>Campaign</small><b>${cd.total}</b><small>days done. Keep reading.</small></div>`
+    : `<div class="ribbon"><small>Campaign day</small><b>${cd.day}</b><small>of ${cd.total}</small></div>`;
+  const shelfItems = [...rv.items.map(d => ({ ...d, done: true })), ...lg.items];
+  const spines = shelfItems.slice(0, 22).map((d, i) => {
+    const h = hash(d.title + d.name); const c = HOUSE[d.house] || "#666";
+    const ht = 150 + (h % 70), wd = 30 + (h % 16);
+    const label = d.done ? `${d.title}, finished by ${d.name}, Class ${d.cls}` : `${d.title}, being read by ${d.name}, Class ${d.cls}`;
+    return `<button class="spine" data-i="${i}" style="height:${ht}px;width:${wd}px;background:${d.done ? c : shade(c, .45)};animation-delay:${i * 40}ms" title="${esc(label)}" aria-label="${esc(label)}"><span>${esc(d.title)}</span></button>`;
+  }).join("");
+  const fill = Array.from({ length: Math.max(0, 8 - shelfItems.length) }, (_, i) => `<span class="spine empty" style="height:${140 + i * 9 % 50}px;width:34px"></span>`).join("");
+  const ranked = sortedHouses(stats); const top = Math.max(1, ...ranked.map(h => h.pts));
+  const ch = site.challenge || {}, bw = site.bookOfWeek || {};
+
+  app.innerHTML = `
+  <section class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div><h1>KV Hinoo Reads</h1>
+      <p class="lede">Every book on this shelf was read by a student of our Vidyalaya. Solid spines are finished books, pale ones are still being read. Add yours.</p></div>
+      ${ribbon}
+    </div>
+    <div class="shelf anim" role="list" aria-label="Books read by our students">${spines}${fill}<a class="spine add" href="#share" style="height:170px;width:44px" aria-label="Add your book"><span>+ Add your book</span></a></div>
+  </div><div class="plank"></div></section>
+
+  <section class="block"><div class="wrap">
+    <p class="stats-line"><b>${stats.counts.review}</b> books finished, <b>${stats.counts.log}</b> started and <b>${stats.counts.quote}</b> favourite lines shared during the ${esc(CONFIG.campaign.title)}, “${esc(CONFIG.campaign.theme)}”.</p>
+  </div></section>
+
+  <section class="block"><div class="wrap two">
+    <div class="panel challenge">
+      <p class="kicker">This week's challenge</p>
+      <h3>${esc(ch.title || "A new challenge is coming soon")}</h3>
+      <p style="margin:6px 0 14px">${esc(ch.desc || "")}</p>
+      <a class="btn gold small" href="#share-review">Enter the challenge</a>
+      <p class="hint">A finished review that fits the challenge earns ${CONFIG.points.challengeBonus} bonus points for your house.</p>
+    </div>
+    <div class="panel">
+      <p class="kicker">Book of the week</p>
+      <div class="botw">${bw.title ? coverHTML({ title: bw.title, house: CONFIG.houses[hash(bw.title) % 4].name }, 64, 92) : ""}
+        <div><h3>${esc(bw.title || "To be announced")}</h3><p class="author" style="margin:0 0 6px;color:var(--muted)">${esc(bw.author || "")}</p><p style="margin:0;font-family:var(--read)">${esc(bw.note || "")}</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h2>House league</h2><a href="#league">Full table and top readers</a></div>
+    <p class="sub">Started book ${CONFIG.points.log} point, favourite line ${CONFIG.points.quote}, finished book with review ${CONFIG.points.review}.</p>
+    <div class="panel mini-league">${ranked.map(h => `<div class="lrow"><span>${esc(h.name)}</span><span class="bar"><i style="width:${Math.max(2, h.pts / top * 100)}%;background:${h.color}"></i></span><b>${h.pts}</b></div>`).join("")}</div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h2>Fresh reviews</h2><a href="#reviews">All reviews</a></div>
+    <p class="sub">Written by our students after finishing a book.</p>
+    ${rv.items.length ? `<div class="grid-reviews">${rv.items.slice(0, 3).map(d => reviewHTML(d)).join("")}</div>` : `<div class="empty-note">No reviews yet. Finish a book and be the first.</div>`}
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="row-head"><h2>From the reading wall</h2><a href="#quotes">The whole wall</a></div>
+    <p class="sub">Lines our students could not stop thinking about.</p>
+    ${qt.items.length ? `<div class="wall">${qt.items.map(quoteHTML).join("")}</div>` : `<div class="empty-note">The wall is empty. Share a line you loved.</div>`}
+    <p class="center"><a class="btn gold" href="#share">Share your reading</a></p>
+  </div></section>`;
+  wireMore(app);
+  app.querySelectorAll(".spine[data-i]").forEach(b => b.onclick = () => {
+    const d = shelfItems[+b.dataset.i];
+    toast(d.done ? `${d.title}: finished by ${d.name}, ${d.cls}` : `${d.title}: ${d.name}, ${d.cls} is reading it now`);
+  });
+}
+
+/* ---------- REVIEWS ---------- */
+async function viewList(type) {
+  const isQ = type === "quote";
+  let items = [], cursor = null, house = "All";
+  app.innerHTML = `<section class="block"><div class="wrap">
+    <h2>${isQ ? "Reading wall" : "Reviews"}</h2>
+    <p class="sub">${isQ ? "Favourite lines from the books our students are reading, and why they stayed with them." : "Honest reviews by students of Classes 6 to 12, in any language they choose."}</p>
+    <div class="filters" role="group" aria-label="Filter by house">${["All", ...CONFIG.houses.map(h => h.name)].map(h => `<button data-h="${esc(h)}" aria-pressed="${h === "All"}">${h !== "All" ? `<span class="dot" style="background:${HOUSE[h]}"></span>` : ""}${esc(h === "All" ? "All houses" : h)}</button>`).join("")}</div>
+    <div id="list"></div><p class="center" id="moreWrap"></p>
+  </div></section>`;
+  const draw = () => {
+    const shown = house === "All" ? items : items.filter(d => d.house === house);
+    $("#list").innerHTML = shown.length ? (isQ ? `<div class="wall">${shown.map(quoteHTML).join("")}</div>` : `<div class="grid-reviews">${shown.map(d => reviewHTML(d)).join("")}</div>`)
+      : `<div class="empty-note">Nothing here yet. <a href="#share${isQ ? "-quote" : "-review"}">Be the first to share</a>.</div>`;
+    wireMore($("#list"));
+    $("#moreWrap").innerHTML = cursor !== null ? `<button class="btn ghost" id="more">Load more</button>` : "";
+    if (cursor !== null) $("#more").onclick = load;
+  };
+  async function load() { const r = await DB.list(type, 12, cursor); items = items.concat(r.items); cursor = r.cursor; draw(); }
+  app.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
+    house = b.dataset.h; app.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw();
+  });
+  await load();
+}
+
+/* ---------- LEAGUE ---------- */
+async function viewLeague() {
+  const stats = await DB.getStats();
+  const ranked = sortedHouses(stats); const top = Math.max(1, ...ranked.map(h => h.pts));
+  const order = CONFIG.houses.map(h => ranked.find(r => r.name === h.name));
+  const readers = Object.values(stats.readers).sort((a, b) => b.points - a.points || b.finished - a.finished).slice(0, 15);
+  app.innerHTML = `<section class="block"><div class="wrap">
+    <h2>House league</h2>
+    <p class="sub">Every approved post adds books to your house's pile. Started book ${CONFIG.points.log} point, favourite line ${CONFIG.points.quote}, finished book with review ${CONFIG.points.review}, challenge entry ${CONFIG.points.challengeBonus} extra.</p>
+    <div class="panel"><div class="stacks">${order.map(h => {
+      const n = Math.max(1, Math.round(h.pts / top * 14));
+      const books = Array.from({ length: n }, (_, i) => `<i style="background:${i % 2 ? shade(h.color, -.15) : h.color};width:${82 + (hash(h.name + i) % 18)}%;margin-left:${hash(i + h.name) % 12}%"></i>`).join("");
+      return `<div class="stack"><div class="pts">${h.pts}</div><div class="pile">${books}</div><div class="nm">${esc(h.name)}</div><div class="rank">${["First", "Second", "Third", "Fourth"][ranked.indexOf(h)]} place</div></div>`;
+    }).join("")}</div></div>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <h2>Top readers</h2>
+    <p class="sub">Regular readers receive certificates of appreciation at the end of the campaign.</p>
+    ${readers.length ? `<div class="panel" style="padding:6px 14px;overflow-x:auto"><table class="readers"><thead><tr><th>Reader</th><th>Class</th><th>House</th><th style="text-align:right">Books finished</th><th style="text-align:right">Points</th></tr></thead><tbody>
+      ${readers.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.cls)}</td><td><span class="dot" style="display:inline-block;background:${HOUSE[r.house]};margin-right:6px"></span>${esc(r.house)}</td><td class="n">${r.finished}</td><td class="n">${r.points}</td></tr>`).join("")}
+    </tbody></table></div>` : `<div class="empty-note">The table fills up as posts are approved.</div>`}
+  </div></section>`;
+}
+
+/* ---------- SHARE ---------- */
+function viewShare(kind = "review") {
+  const me = store.get("me", {});
+  const housesChips = CONFIG.houses.map(h => `<label><input type="radio" name="house" value="${esc(h.name)}" ${me.house === h.name ? "checked" : ""} required><span><span class="dot" style="background:${h.color}"></span>${esc(h.name)}</span></label>`).join("");
+  app.innerHTML = `<section class="block"><div class="wrap" style="max-width:720px">
+    <h2>Share your reading</h2>
+    <p class="sub">Our student editors read every post before it goes up. Write in English, Hindi, Bengali or any language you read in.</p>
+    <div class="seg" role="group" aria-label="What do you want to share?">
+      <button data-k="log" aria-pressed="${kind === "log"}">I started a book</button>
+      <button data-k="review" aria-pressed="${kind === "review"}">I finished a book</button>
+      <button data-k="quote" aria-pressed="${kind === "quote"}">A line I loved</button>
+    </div>
+    <form class="share panel" novalidate>
+      <div class="fields2">
+        <div><label class="l" for="code">Class code</label><input type="text" id="code" autocomplete="off" autocapitalize="characters" value="${esc(me.code || "")}" placeholder="For example 8B-K7QM" required>
+          <p class="hint" id="codeMsg">Your class teacher has this code.</p></div>
+        <div><label class="l" for="nm">Your name as it should appear</label><input type="text" id="nm" maxlength="40" value="${esc(me.name || "")}" placeholder="First name and initial, e.g. Aarav S." required>
+          <p class="hint">Please do not write your full name or surname.</p></div>
+      </div>
+      <fieldset><legend>Your house</legend><div class="chips">${housesChips}</div></fieldset>
+      <div id="kindFields"></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="send">Send to the editors</button>
+    </form>
+  </div></section>`;
+  let cls = null, rating = 0;
+  const codeIn = $("#code"), msg = $("#codeMsg");
+  async function verify() {
+    const c = codeIn.value.trim().toUpperCase(); codeIn.value = c; cls = null;
+    if (!c) { msg.className = "hint"; msg.textContent = "Your class teacher has this code."; return; }
+    msg.className = "hint"; msg.textContent = "Checking…";
+    cls = await DB.checkCode(c);
+    msg.className = cls ? "hint code-ok" : "hint code-bad";
+    msg.textContent = cls ? `Code accepted. Class ${cls}.` : "This code was not found. Check it with your class teacher.";
+  }
+  codeIn.addEventListener("change", verify); if (codeIn.value) verify();
+
+  function drawKind() {
+    app.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === kind));
+    const ch = store.get("challengeTitle", "");
+    const titleFields = `<div class="fields2"><div><label class="l" for="title">Book title</label><input type="text" id="title" maxlength="120" required></div>
+      <div><label class="l" for="author">Author</label><input type="text" id="author" maxlength="80"></div></div>`;
+    let h = "";
+    if (kind === "log") h = `${titleFields}<div><label class="l" for="sd">Started on</label><input type="date" id="sd" value="${todayISO()}" max="${todayISO()}"></div>
+      <p class="hint">Your book appears on the school shelf as “being read”. Finish it before starting another, then come back and review it.</p>`;
+    if (kind === "review") h = `${titleFields}
+      <div class="fields2"><div><label class="l" for="sd">Started on</label><input type="date" id="sd" max="${todayISO()}"></div><div><label class="l" for="ed">Finished on</label><input type="date" id="ed" value="${todayISO()}" max="${todayISO()}"></div></div>
+      <fieldset><legend>Your rating</legend><div class="rate" id="rate">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`).join("")}</div></fieldset>
+      <fieldset><legend>How did it feel?</legend><div class="chips">${CONFIG.moods.map(m => `<label><input type="radio" name="mood" value="${esc(m)}"><span>${esc(m)}</span></label>`).join("")}</div></fieldset>
+      <div><label class="l" for="txt">Your review <span class="count" id="cnt">0 / 2000</span></label><textarea id="txt" maxlength="2000" placeholder="What happened to you while reading it? Who should read it next? No spoilers for the ending, please."></textarea><p class="hint">At least 40 characters.</p></div>
+      <div class="fields2"><div><label class="l" for="six">The book in six words (optional)</label><input type="text" id="six" maxlength="60" placeholder="Small town, big sky, bigger dreams."></div>
+      <div><label class="l" for="lang">Language of your review</label><select id="lang">${CONFIG.languages.map(l => `<option>${l}</option>`).join("")}</select></div></div>
+      ${ch ? `<label class="check"><input type="checkbox" id="chal"><span><strong>This book is my entry for this week's challenge:</strong> ${esc(ch)}</span></label>` : ""}`;
+    if (kind === "quote") h = `<div><label class="l" for="qt">The line you loved <span class="count" id="cnt">0 / 400</span></label><textarea id="qt" maxlength="400" style="min-height:110px" placeholder="Copy it exactly as it is in the book. Keep it short: one or two sentences."></textarea></div>
+      ${titleFields}<div><label class="l" for="why">Why it stayed with you (optional)</label><input type="text" id="why" maxlength="300"></div>`;
+    $("#kindFields").innerHTML = h; rating = 0;
+    const ta = $("#txt") || $("#qt");
+    if (ta) ta.addEventListener("input", () => $("#cnt").textContent = `${ta.value.length} / ${ta.maxLength}`);
+    const rate = $("#rate");
+    if (rate) rate.querySelectorAll("button").forEach(b => b.onclick = () => { rating = +b.dataset.n; rate.querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.n <= rating)); });
+  }
+  app.querySelectorAll(".seg button").forEach(b => b.onclick = () => { kind = b.dataset.k; drawKind(); $("#err").textContent = ""; });
+  drawKind();
+
+  $("form.share").onsubmit = async e => {
+    e.preventDefault(); const err = $("#err"); err.textContent = "";
+    const v = id => ($("#" + id)?.value || "").trim();
+    if (!cls) await verify();
+    const name = v("nm"), house = app.querySelector('input[name="house"]:checked')?.value;
+    const problems = [];
+    if (!cls) problems.push("a valid class code");
+    if (!name) problems.push("your name");
+    if (!house) problems.push("your house");
+    const d = { type: kind, name, cls, house, classCode: v("code") };
+    d.title = v("title"); d.author = v("author"); if (!d.title) problems.push("the book title");
+    if (kind === "log") d.startDate = v("sd");
+    if (kind === "review") {
+      Object.assign(d, { startDate: v("sd"), endDate: v("ed"), rating, mood: app.querySelector('input[name="mood"]:checked')?.value || "", text: v("txt"), sixWords: v("six"), lang: v("lang") });
+      if (!rating) problems.push("a star rating");
+      if (d.text.length < 40) problems.push("a review of at least 40 characters");
+      if ($("#chal")?.checked) { d.challenge = true; d.challengeTitle = store.get("challengeTitle", ""); }
+      if (d.startDate && d.endDate && d.startDate > d.endDate) problems.push("a start date before the finish date");
+    }
+    if (kind === "quote") { d.quote = v("qt"); d.why = v("why"); if (d.quote.length < 5) problems.push("the line from the book"); }
+    if (problems.length) { err.textContent = "Please add " + problems.join(", ") + "."; return; }
+    for (const k of Object.keys(d)) if (d[k] === "" || d[k] === undefined) delete d[k];
+    const btn = $("#send"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      await DB.submit(d);
+      store.set("me", { code: d.classCode, name, house });
+      app.innerHTML = `<section class="block"><div class="wrap" style="max-width:640px"><div class="panel done">
+        <h2>Sent to the editors</h2>
+        <p style="font-family:var(--read);font-size:1.08rem">Thank you, ${esc(name.replace(/\.$/, ""))}. Your ${kind === "log" ? "book" : kind === "review" ? "review" : "line"} will appear on the site once an editor approves it, usually within a day. Points go to ${esc(house)} when it is approved.</p>
+        <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a class="btn" href="#share">Share something else</a><a class="btn ghost" href="#home">Back to the shelf</a></p>
+      </div></div></section>`;
+    } catch (ex) {
+      console.error(ex); btn.disabled = false; btn.textContent = "Send to the editors";
+      err.textContent = "It could not be sent. Check your internet connection and the class code, then try again.";
+    }
+  };
+}
+
+/* ---------- ADMIN ---------- */
+let adminState = { user: null, isAdmin: false, tab: "queue" };
+function viewAdmin() {
+  const s = adminState;
+  if (!s.user) {
+    app.innerHTML = `<section class="block"><div class="wrap" style="max-width:600px"><div class="panel">
+      <h2>Editors' desk</h2><p class="sub">For teachers and student editors who approve posts.</p>
+      <button class="btn" id="signin">${DB.mode === "demo" ? "Enter as demo editor" : "Sign in with Google"}</button>
+    </div></div></section>`;
+    $("#signin").onclick = () => DB.signIn().catch(e => toast("Sign-in failed: " + (e.code || e.message)));
+    return;
+  }
+  if (!s.isAdmin) {
+    app.innerHTML = `<section class="block"><div class="wrap" style="max-width:640px"><div class="panel">
+      <h2>Not an editor yet</h2>
+      <p>You are signed in as <strong>${esc(s.user.email)}</strong>, but this account is not on the editors' list.</p>
+      <p>To add it, open Firebase, go to Firestore Database, create a document in the <strong>admins</strong> collection, and use this as the document ID:</p>
+      <p><code style="background:#EEF0F8;padding:6px 10px;border-radius:6px;word-break:break-all">${esc(s.user.uid)}</code> <button class="btn small ghost" id="cp">Copy</button></p>
+      <p>Then reload this page.</p><button class="btn ghost small" id="so">Sign out</button>
+    </div></div></section>`;
+    $("#cp").onclick = () => copy(s.user.uid); $("#so").onclick = () => DB.signOut();
+    return;
+  }
+  app.innerHTML = `<section class="block"><div class="wrap">
+    <div class="row-head"><h2>Editors' desk</h2><span style="font-size:.88rem;color:var(--muted)">${esc(s.user.email)} <button class="btn small ghost" id="so">Sign out</button></span></div>
+    <div class="adm-tabs" role="group" aria-label="Editor tools">${[["queue", "Waiting for approval"], ["week", "Weekly picks"], ["codes", "Class codes"], ["export", "Records and certificates"]].map(([k, l]) => `<button data-t="${k}" aria-pressed="${s.tab === k}">${l}</button>`).join("")}</div>
+    <div id="adm"></div>
+  </div></section>`;
+  $("#so").onclick = () => DB.signOut();
+  app.querySelectorAll(".adm-tabs button").forEach(b => b.onclick = () => { s.tab = b.dataset.t; viewAdmin(); });
+  ({ queue: admQueue, week: admWeek, codes: admCodes, export: admExport })[s.tab]();
+}
+async function admQueue() {
+  const box = $("#adm"); box.innerHTML = "<p>Loading…</p>";
+  const list = await DB.pending();
+  if (!list.length) { box.innerHTML = `<div class="empty-note">Nothing is waiting. New posts appear here.</div>`; return; }
+  const logs = list.filter(x => x.type === "log");
+  const label = { log: "Started a book", review: "Review", quote: "Favourite line" };
+  box.innerHTML = `<p class="sub">${plural(list.length, "post")} waiting. Approve to publish and add points to the house. Reject deletes the post.</p>
+    ${logs.length > 1 ? `<p><button class="btn small" id="allLogs">Approve all ${logs.length} “started a book” posts</button></p>` : ""}
+    ${list.map(p => {
+      const base = CONFIG.points[p.type] + (p.challenge ? CONFIG.points.challengeBonus : 0);
+      return `<div class="q-item" data-id="${esc(p.id)}">
+      <p class="meta"><span class="type">${label[p.type]}</span><span class="dot" style="background:${HOUSE[p.house]}"></span><strong>${esc(p.name)}</strong> Class ${esc(p.cls)}, ${esc(p.house)}</p>
+      ${p.type === "quote" ? `<p class="txt">“${esc(p.quote)}”</p><p>${esc(p.title)}${p.author ? ", " + esc(p.author) : ""}</p>${p.why ? `<p class="txt"><em>${esc(p.why)}</em></p>` : ""}`
+        : `<p><strong>${esc(p.title)}</strong>${p.author ? ", " + esc(p.author) : ""}${p.rating ? " " + starsHTML(p.rating) : ""}${p.mood ? `<span class="mood">${esc(p.mood)}</span>` : ""}</p>
+           ${p.text ? `<p class="txt">${esc(p.text)}</p>` : ""}${p.sixWords ? `<p class="six">“${esc(p.sixWords)}”</p>` : ""}
+           <p class="hint">${p.startDate ? "Started " + esc(p.startDate) : ""}${p.endDate ? ", finished " + esc(p.endDate) : ""}${p.lang ? ", written in " + esc(p.lang) : ""}</p>`}
+      ${p.challenge ? `<label class="check" style="margin-top:8px"><input type="checkbox" class="chOk" checked><span>Fits the challenge “${esc(p.challengeTitle || "")}”. Uncheck to remove the ${CONFIG.points.challengeBonus} bonus points.</span></label>` : ""}
+      <div class="actions"><label>Points <input type="number" class="pts" min="0" max="50" value="${base}"></label>
+        <button class="btn small" data-act="ok">Approve</button><button class="btn small danger" data-act="no">Reject</button></div>
+    </div>`; }).join("")}`;
+  box.querySelectorAll(".chOk").forEach(c => c.onchange = () => {
+    const it = c.closest(".q-item"); const p = list.find(x => x.id === it.dataset.id);
+    it.querySelector(".pts").value = CONFIG.points[p.type] + (c.checked ? CONFIG.points.challengeBonus : 0);
+  });
+  box.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
+    const it = b.closest(".q-item"); const p = list.find(x => x.id === it.dataset.id);
+    b.disabled = true;
+    try {
+      if (b.dataset.act === "ok") {
+        const ok = it.querySelector(".chOk");
+        await DB.approve(p, Math.max(0, +it.querySelector(".pts").value || 0), ok && !ok.checked ? { challenge: false, challengeTitle: "" } : {});
+        toast("Approved and published");
+      } else { await DB.reject(p.id); toast("Rejected and deleted"); }
+      it.remove(); if (!box.querySelector(".q-item")) admQueue();
+    } catch (e) { console.error(e); b.disabled = false; toast("That did not work: " + (e.code || e.message)); }
+  });
+  const all = $("#allLogs");
+  if (all) all.onclick = async () => { all.disabled = true; for (const p of logs) await DB.approve(p, CONFIG.points.log); toast(`Approved ${logs.length} posts`); admQueue(); };
+}
+async function admWeek() {
+  const box = $("#adm"); const site = await DB.getSite();
+  const ch = site.challenge || {}, bw = site.bookOfWeek || {};
+  box.innerHTML = `<form class="share panel" id="wk" style="max-width:720px">
+    <h3>This week's challenge</h3>
+    <div><label class="l" for="ct">Challenge</label><input type="text" id="ct" maxlength="90" value="${esc(ch.title || "")}" placeholder="A book by an author from Jharkhand"></div>
+    <div><label class="l" for="cdsc">Short description</label><textarea id="cdsc" maxlength="300" style="min-height:80px">${esc(ch.desc || "")}</textarea></div>
+    <h3>Book of the week</h3>
+    <div class="fields2"><div><label class="l" for="bt">Title</label><input type="text" id="bt" maxlength="120" value="${esc(bw.title || "")}"></div><div><label class="l" for="ba">Author</label><input type="text" id="ba" maxlength="80" value="${esc(bw.author || "")}"></div></div>
+    <div><label class="l" for="bn">Why this book</label><textarea id="bn" maxlength="300" style="min-height:80px">${esc(bw.note || "")}</textarea></div>
+    <button class="btn" type="submit">Save weekly picks</button></form>`;
+  $("#wk").onsubmit = async e => {
+    e.preventDefault(); const v = id => $("#" + id).value.trim();
+    try { await DB.saveSite({ challenge: { title: v("ct"), desc: v("cdsc") }, bookOfWeek: { title: v("bt"), author: v("ba"), note: v("bn") } }); store.set("challengeTitle", v("ct")); toast("Weekly picks saved"); }
+    catch (ex) { toast("Not saved: " + (ex.code || ex.message)); }
+  };
+}
+async function admCodes() {
+  const box = $("#adm");
+  const draw = async () => {
+    const codes = (await DB.listCodes()).sort((a, b) => a.cls.localeCompare(b.cls, "en", { numeric: true }));
+    const text = codes.map(c => `Class ${c.cls}: ${c.code}`).join("\n");
+    box.innerHTML = `<div class="two"><form class="share panel" id="gen">
+        <h3>Make class codes</h3><p class="hint" style="margin-top:0">Students need their class code to post. It keeps out people from outside the school. Send each class teacher only their own code.</p>
+        <div><label class="l" for="secs">Sections, separated by commas</label><textarea id="secs" style="min-height:90px">6A, 6B, 6C, 7A, 7B, 7C, 8A, 8B, 8C, 9A, 9B, 9C, 10A, 10B, 10C, 11A, 11B, 11C, 12A, 12B, 12C</textarea></div>
+        <button class="btn" type="submit">Make codes</button><p class="hint">If a code leaks, delete it and make a new one for that section.</p></form>
+      <div class="panel"><div class="row-head"><h3>Current codes</h3>${codes.length ? `<button class="btn small ghost" id="cpc">Copy all</button>` : ""}</div>
+        ${codes.length ? `<table class="codes"><tbody>${codes.map(c => `<tr><td>Class ${esc(c.cls)}</td><td class="c">${esc(c.code)}</td><td><button class="btn small danger" data-del="${esc(c.code)}">Delete</button></td></tr>`).join("")}</tbody></table>` : `<p class="hint">No codes yet.</p>`}
+      </div></div>`;
+    if ($("#cpc")) $("#cpc").onclick = () => copy(text);
+    box.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { await DB.deleteCode(b.dataset.del); toast("Code deleted"); draw(); });
+    $("#gen").onsubmit = async e => {
+      e.preventDefault();
+      const list = [...new Set($("#secs").value.toUpperCase().split(/[\s,]+/).filter(x => /^(6|7|8|9|10|11|12)[A-Z]$/.test(x)))];
+      if (!list.length) return toast("Write sections like 6A, 7B, 12C");
+      try { await DB.genCodes(list); toast(`Made ${plural(list.length, "code")}`); draw(); } catch (ex) { toast("Not saved: " + (ex.code || ex.message)); }
+    };
+  };
+  await draw();
+}
+async function admExport() {
+  const box = $("#adm"); box.innerHTML = "<p>Loading records…</p>";
+  const [all, stats] = await Promise.all([DB.exportAll(), DB.getStats()]);
+  const date = v => v ? new Date(v).toLocaleDateString("en-IN") : "";
+  const log = [
+    ...all.reviews.map(d => ({ Type: "Finished book", Name: d.name, Class: d.cls, House: d.house, Book: d.title, Author: d.author, Started: d.startDate, Finished: d.endDate, Days: d.days, Rating: d.rating, Mood: d.mood, Language: d.lang, Review: d.text, "Six words": d.sixWords, Challenge: d.challenge ? d.challengeTitle || "Yes" : "", Points: d.points, Approved: date(d.approvedAt) })),
+    ...all.logs.map(d => ({ Type: "Started book", Name: d.name, Class: d.cls, House: d.house, Book: d.title, Author: d.author, Started: d.startDate, Points: d.points, Approved: date(d.approvedAt) })),
+    ...all.quotes.map(d => ({ Type: "Favourite line", Name: d.name, Class: d.cls, House: d.house, Book: d.title, Author: d.author, Line: d.quote, Why: d.why, Points: d.points, Approved: date(d.approvedAt) }))
+  ];
+  const readers = Object.values(stats.readers).sort((a, b) => a.cls.localeCompare(b.cls, "en", { numeric: true }) || a.name.localeCompare(b.name))
+    .map(r => ({ Name: r.name, Class: r.cls, House: r.house, "Books finished": r.finished, Points: r.points }));
+  const houses = sortedHouses(stats).map(h => ({ House: h.name, Points: h.pts }));
+  box.innerHTML = `<div class="two">
+    <div class="panel"><h3>Reading log and review journal</h3><p>Every approved post: ${plural(log.length, "entry")}. This is the record the campaign circular asks each Vidyalaya to keep, and the source for selected reviews to send to the Regional Office.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="dl1">Download CSV</button><button class="btn small ghost" id="cp1">Copy</button></p></div>
+    <div class="panel"><h3>Readers list for certificates</h3><p>${plural(readers.length, "student")}, with books finished and points. Open it in Excel or Google Sheets and filter by books finished to decide who gets a certificate.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="dl2">Download CSV</button><button class="btn small ghost" id="cp2">Copy</button></p></div>
+    <div class="panel"><h3>House points</h3><p>${houses.map(h => `${esc(h.House)} ${h.Points}`).join(", ")}</p><p><button class="btn small ghost" id="cp3">Copy</button></p></div>
+    ${DB.mode === "demo" ? `<div class="panel"><h3>Demo data</h3><p>Clear everything you added in this preview and restore the sample posts.</p><button class="btn small danger" id="rst">Reset demo</button></div>` : ""}
+  </div><p class="hint">Make a weekly copy of the reading log as a backup.</p>`;
+  const stamp = todayISO();
+  $("#dl1").onclick = () => download(`kvhinoo-reads-log-${stamp}.csv`, csv(log)); $("#cp1").onclick = () => copy(csv(log));
+  $("#dl2").onclick = () => download(`kvhinoo-reads-readers-${stamp}.csv`, csv(readers)); $("#cp2").onclick = () => copy(csv(readers));
+  $("#cp3").onclick = () => copy(csv(houses));
+  if ($("#rst")) $("#rst").onclick = () => DB.reset();
+}
+
+/* ---------- router ---------- */
+const ROUTES = {
+  home: viewHome, reviews: () => viewList("review"), quotes: () => viewList("quote"), league: viewLeague,
+  share: () => viewShare("review"), "share-review": () => viewShare("review"), "share-log": () => viewShare("log"), "share-quote": () => viewShare("quote"),
+  admin: viewAdmin
+};
+async function route() {
+  const key = (location.hash || "#home").slice(1);
+  const fn = ROUTES[key] || viewHome;
+  const navKey = key.startsWith("share") ? "share" : key;
+  document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + navKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  try { await fn(); }
+  catch (e) { console.error(e); app.innerHTML = `<section class="block"><div class="wrap"><div class="empty-note">This page could not load. Check your internet connection and refresh.</div></div></section>`; }
+  if (key !== "home") window.scrollTo(0, 0);
+}
+
+(async function start() {
+  try { DB = DEMO ? makeDemoDB() : await makeFirebaseDB(); }
+  catch (e) { console.error(e); app.innerHTML = `<section class="block"><div class="wrap"><div class="empty-note">The site could not connect. Check your internet connection and refresh.</div></div></section>`; return; }
+  if (DEMO) $("#demoBar").innerHTML = `<div class="demo-bar"><div class="wrap">Preview with sample posts. Try sharing with class code <code>8B-READ</code>, then approve it at the Editors' desk.</div></div>`;
+  DB.getSite().then(s => { if (s.challenge?.title) store.set("challengeTitle", s.challenge.title); }).catch(() => {});
+  DB.onAuth(st => { adminState = { ...adminState, user: st.user, isAdmin: !!st.isAdmin }; if (location.hash === "#admin") viewAdmin(); });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

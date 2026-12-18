@@ -1,0 +1,72 @@
+rules_version = '2';
+// KV Hinoo Reads — Firestore security rules.
+// Paste this whole file into Firebase console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function optStr(d, k, max) { return !(k in d) || str(d[k], max); }
+    function codeDoc(code) {
+      return /databases/$(database)/documents/classCodes/$(code);
+    }
+
+    // Editors list: only editors can see or change it. The first editor is added by hand in the console.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if isAdmin();
+    }
+
+    // Class codes: a student can check one code they already know, but nobody can list them.
+    match /classCodes/{code} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // New posts from students. Anyone with a valid class code can send one; only editors can read it.
+    match /submissions/{id} {
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          'type','name','cls','house','classCode','status','createdAt',
+          'title','author','startDate','endDate','rating','mood','text',
+          'sixWords','lang','challenge','challengeTitle','quote','why'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['log','review','quote']
+        && request.resource.data.house in ['Subarnarekha','Teesta','Alakananda','Ravi']
+        && str(request.resource.data.name, 40) && request.resource.data.name.size() > 0
+        && str(request.resource.data.classCode, 20)
+        && exists(codeDoc(request.resource.data.classCode))
+        && get(codeDoc(request.resource.data.classCode)).data.cls == request.resource.data.cls
+        && str(request.resource.data.title, 120)
+        && optStr(request.resource.data, 'author', 80)
+        && optStr(request.resource.data, 'text', 2000)
+        && optStr(request.resource.data, 'quote', 400)
+        && optStr(request.resource.data, 'why', 300)
+        && optStr(request.resource.data, 'sixWords', 60)
+        && optStr(request.resource.data, 'mood', 40)
+        && optStr(request.resource.data, 'lang', 20)
+        && optStr(request.resource.data, 'challengeTitle', 90)
+        && optStr(request.resource.data, 'startDate', 10)
+        && optStr(request.resource.data, 'endDate', 10)
+        && (!('rating' in request.resource.data) || (request.resource.data.rating is int
+              && request.resource.data.rating >= 1 && request.resource.data.rating <= 5))
+        && (!('challenge' in request.resource.data) || request.resource.data.challenge is bool);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Approved posts: everyone can read; only editors can publish.
+    match /reviews/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /quotes/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /logs/{id}    { allow read: if true; allow write: if isAdmin(); }
+
+    // House points, counts, weekly picks.
+    match /meta/{doc} { allow read: if true; allow write: if isAdmin(); }
+
+    // Everything else is closed.
+    match /{path=**} { allow read, write: if false; }
+  }
+}
